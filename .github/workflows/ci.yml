@@ -45,7 +45,7 @@ jobs:
           python - << 'PY'
           import re
           lines = [l.strip() for l in open("/tmp/axioms.txt") if l.strip()]
-          assert len(lines) == 26, f"Expected 26 theorems, got {len(lines)}"
+          assert len(lines) == 30, f"Expected 30 theorems, got {len(lines)}"
           allowed = {"propext", "Quot.sound"}
           for l in lines:
               if "does not depend on any axioms" in l:

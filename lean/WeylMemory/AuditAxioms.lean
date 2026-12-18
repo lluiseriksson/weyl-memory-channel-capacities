@@ -26,3 +26,7 @@ import WeylMemory
 #print axioms WeylMemory.cert_qcd_d9_k2_g3_mu1_nu0_eta35
 #print axioms WeylMemory.cert_qd_d4_mu710_nu0_eta45
 #print axioms WeylMemory.cert_qd_d4_lmax_threshold_eta45
+#print axioms WeylMemory.qd_product_discriminant_nonneg
+#print axioms WeylMemory.qcd_fullspace_8eig_purity_core
+#print axioms WeylMemory.reflection_state_shift_period
+#print axioms WeylMemory.cert_qcd_d4_mu1920_nu0_eta45_all_me

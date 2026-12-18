@@ -9,17 +9,18 @@
 \usepackage{array}
 \usepackage{graphicx}
 \usepackage{xcolor}
+\usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
 \usepackage{microtype}
 
 \newtheorem{theorem}{Theorem}
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
 \theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
+\newtheorem{definition}{Definition}
 \theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
+\newtheorem{remark}{Remark}
 
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\R}{\mathbb{R}}
@@ -31,12 +32,13 @@
 \newcommand{\spec}{\operatorname{spec}}
 \newcommand{\rank}{\operatorname{rank}}
 \newcommand{\id}{\operatorname{id}}
+\newcommand{\SEP}{\mathrm{SEP}}
+\newcommand{\ME}{\mathrm{ME}}
 \newcommand{\E}{\mathcal{E}}
 \newcommand{\T}{\mathcal{T}}
 \newcommand{\Zmap}{\mathcal{Z}}
 \newcommand{\Dset}{\mathcal{D}}
 \newcommand{\Hcal}{\mathcal{H}}
-\newcommand{\Kcal}{\mathcal{K}}
 \newcommand{\Bcal}{\mathcal{B}}
 \newcommand{\ket}[1]{\lvert #1 \rangle}
 \newcommand{\bra}[1]{\langle #1 \rvert}
@@ -45,7 +47,7 @@
 \newcommand{\proj}[1]{\lvert #1 \rangle\langle #1 \rvert}
 \newcommand{\norm}[1]{\lVert #1 \rVert}
 
-\title{Symplectic Radicals, Subgroup Bell States, and Exact Capacities of Correlated Discrete Weyl Memory Channels: Complete Resolution of the Karpov-Daems-Cerf Conjecture}
+\title{Symplectic Radicals, Subgroup Bell States, and Exact Capacities of Correlated Discrete Weyl Memory Channels: Refutation of the Karpov-Daems-Cerf Conjecture}
 
 \author{Lluis Eriksson}
 \date{December 2026}
@@ -54,32 +56,36 @@
 \maketitle
 
 \begin{abstract}
-We resolve the conjecture of Karpov, Daems, and Cerf (\emph{Phys.\ Rev.\ A} \textbf{74}, 032320, 2006) asserting that whenever entanglement enhances the two-use classical mutual information of $d$-dimensional quantum depolarizing (QD) or quasi-classical depolarizing (QCD) discrete Weyl memory channels, maximally entangled input states saturate the channel capacity.
+We refute the conjecture of Karpov, Daems, and Cerf (\emph{Phys.\ Rev.\ A} \textbf{74}, 032320, 2006) asserting that whenever entanglement enhances the two-use classical mutual information of $d$-dimensional quantum depolarizing (QD) or quasi-classical depolarizing (QCD) discrete Weyl memory channels, maximally entangled input states saturate the two-use Holevo (one-shot classical) capacity.
 By developing the exact projective representation theory of the $k$-correlated Weyl operators $W_{m,n}^{(k)} = U_{m,n} \otimes U_{m,kn}$ on $\C^d \otimes \C^d$ (recovering the Karpov-Daems-Cerf phase-correlated channel at $k=1$ and phase-anticorrelated channel at $k=-1$), we prove five main results across all dimensions $d \ge 2$.
 First (Theorem~\ref{thm:wedderburn}), we construct an explicit unitary Wedderburn decomposition $V_k$ governed by the symplectic radical order $g = \gcd(k+1, d)$, proving the sharp universal majorization ceiling $\spec(\T_k(\rho)) \prec (g/d,\dots,g/d,0,\dots,0)$ (with $r = d/g$ nonzero entries) and showing that the canonical subgroup Bell state $\ket{\Phi_g} = g^{-1/2}\sum_{s=0}^{g-1}\ket{sr,sr}$ of Schmidt rank $g$ achieves this ceiling while remaining completely invariant under the phase-correlation mixing parameter $\nu \in [0,1]$.
-Second (Theorem~\ref{thm:refutation}), we refute the Karpov-Daems-Cerf conjecture unconditionally in every even dimension $d = 2m \ge 4$ for both QD and QCD channels (and in every composite dimension $d \ge 4$ admitting $1 < g = \gcd(k+1,d) < d$, including odd composite dimensions such as $d=9, k=2, g=3$): via exact closed-form spectra and a discrete concavity flat-tail majorization proof, $\ket{\Phi_g}$ strictly Schur-majorizes the maximally entangled state $\ket{\Phi_d}$ at $\nu=0$ for all $\eta \in (0,1)$ and all $\mu \in [0,1)$ (QD) or $\mu \in [0,1]$ (QCD, and for all $0 \le \nu < \eta \le 1$ at $\mu=1$), while also strictly majorizing product states at $\mu=1$.
-This produces an open region in $(\mu,\nu)$ where $\ket{\Phi_2}$ strictly beats both product and maximally entangled inputs for every continuous strictly Schur-concave entropy (including von Neumann and all R\'enyi-$S_\alpha$, $\alpha \in (0,\infty)$), and simultaneously refutes the vanishing-advantage assertion of Karpov, Daems, and Cerf for large even $d$ in QCD channels by establishing the persistent asymptotic gain $\lim_{r\to\infty} [I(\E_2^{(k)}(\proj{\Phi_g})) - I(\E_2^{(k)}(\proj{0,0}))]_{\mu=1} = (1-\eta)\log_2 g > 0$ bits (yielding $1-\eta$ bits for $k=1$, $d$ even).
-Third (Theorem~\ref{thm:mu1_qd}), we establish the exact global two-use Holevo capacity and all-R\'enyi Schur-majorization optimum of full-correlation ($\mu=1$) QD channels for all $d \ge 2$, $\nu \in [0,1]$, and $\eta \in [0,1]$.
-Fourth (Theorem~\ref{thm:mu1_qcd}), for full-correlation ($\mu=1$) QCD channels across all $d \ge 2$, we prove via a four-projection Hilbert-Schmidt orthogonal decomposition the exact global minimum output min-entropy $S_\infty$ for $\eta, \nu \in [0,1]$, the exact global minimum output R\'enyi-$2$ entropy $S_2$ across the entire physical domain $\eta \in [-1/(d-1), 1]$, $\nu \in [0,1]$ with sharp phase boundary $\nu = \lvert \eta \rvert$ separating $\ket{\Phi_g}$ from $\ket{\Phi_d}$, and the exact global all-R\'enyi Schur-majorization capacity at $\nu=0$ (achieved globally by $\ket{\Phi_g}$, hence by the rank-$2$ state $\ket{\Phi_2}$ in every even $d \ge 4$) and $\nu=1$.
+Second (Theorem~\ref{thm:refutation}), we refute the original Karpov-Daems-Cerf conjecture ($k=1$) unconditionally in every even dimension $d = 2m \ge 4$ for both QD and QCD channels, and refute maximal-entanglement sufficiency for the generalized $k$-correlated channel in every composite dimension $d \ge 4$ admitting $1 < g = \gcd(k+1,d) < d$ (including odd composite dimensions such as $d=9, k=2, g=3$).
+Specifically, via exact closed-form spectra, a discrete flat-tail majorization lemma, and universal separable and maximally entangled spectral bounds, we prove that for all $\eta \in (0,1)$ and $\mu \in [0,1)$ at $\nu=0$, $\ket{\Phi_g}$ strictly Schur-majorizes the output of \emph{every} maximally entangled state in both QD and QCD channels, while strictly majorizing the output of \emph{every} separable state at $\mu=1$ (with an exact global separable von Neumann minimum at $\ket{0,0}$ for all $\mu,\nu,\eta \in [0,1]$ in QD when $\gcd(k,d)=1$, and a global concavity lower bound in QCD).
+Consequently, for every fixed continuous strictly Schur-concave entropy functional $F$ (including von Neumann entropy $S$ and all R\'enyi-$S_\alpha$, $\alpha \in (0,\infty)$), there exists a non-empty open region in $(\mu,\nu)$ where $\ket{\Phi_g}$ strictly outperforms \emph{all} separable states and \emph{all} maximally entangled states simultaneously; we also identify the exact reflection maximally entangled state $\ket{\Psi_k}$ that ties $\ket{\Phi_g}$ at the boundary point $(\mu,\nu)=(1,0)$ when $\gcd(k,d)=1$ and loses strictly for every $\mu < 1$.
+In addition, we refute the vanishing-advantage assertion for high-dimensional even-$d$ QCD channels by proving the persistent asymptotic capacity gain $\lim_{r\to\infty} [I(\E_2^{(k)}(\proj{\Phi_g})) - I(\E_2^{(k)}(\proj{0,0}))]_{\mu=1} = (1-\eta)\log_2 g > 0$ bits ($1-\eta$ bits for $k=1$, even $d$).
+Third (Theorem~\ref{thm:mu1_qd}), we establish the exact global two-use Holevo capacity and all-R\'enyi Schur-majorization optimum of full-correlation ($\mu=1$) QD channels for all $d \ge 2$, $\nu \in [0,1]$, and $\eta \in [0,1]$, with exact generalized-Bell equality characterization over all mixed and pure states for $\nu > 0$ and $\eta \in [0,1)$.
+Fourth (Theorem~\ref{thm:mu1_qcd}), for full-correlation ($\mu=1$) QCD channels across all $d \ge 2$, we prove via a full-space commuting three-projection Hilbert-Schmidt factorization the exact global minimum output R\'enyi-$2$ entropy $S_2$ across the entire physical domain $\eta \in [-1/(d-1), 1]$, $\nu \in [0,1]$ (with sharp phase boundary $\nu = \lvert \eta \rvert$ separating $\ket{\Phi_g}$ from $\ket{\Phi_d}$ whenever $r \ge 2$, and proving that $\ket{\Phi_g}$ strictly beats every maximally entangled state in $S_2$ for $0 < \nu < \eta < 1$), the exact global minimum output min-entropy $S_\infty$ for $\eta, \nu \in [0,1]$ (and the complete negative-$\eta$ classification for $r=2$ versus $r \ge 3$), and the exact global two-use Holevo capacity and all-R\'enyi Schur-majorization optimum at $\nu \in \{0,1\}$ for $\eta \in [0,1]$.
 Fifth (Theorem~\ref{thm:odd_coprime}), in the coprime regime $\gcd(k+1,d) = 1$ (including all odd $d \ge 3$ at $k=1$), we prove exact global min-entropy optimality of product states $\ket{0,0}$ at $\nu=0$ for all $\mu,\eta \in [0,1]$ in both QD and QCD channels, along with full Schur majorization at $\mu \in \{0,1\}$.
-All algebraic identities, majorization certificates, and rational interval entropy inequalities are independently checked by a zero-float exact-$\Q$ verifier, a $50$-digit high-precision script, an adversarial test suite, and $26$ pure-\texttt{Init} Lean~4.36.0 theorems.
+The universal analytical proofs are accompanied by an exact-$\Q$ zero-float interval verifier, a $50$-digit high-precision script, an adversarial test suite, and $30$ pure-\texttt{Init} Lean~4.36.0 theorems formalizing core algebraic lemmas and integer-scaled certificates.
 \end{abstract}
 
 \section{Introduction}
 \label{sec:intro}
 
 Understanding when entanglement between consecutive channel inputs increases the classical capacity of a noisy quantum channel is a foundational problem of quantum Shannon theory.
-For two consecutive uses of a memoryless qubit Pauli channel, product inputs achieve the classical capacity, whereas Macchiavello and Palma~\cite{MP02} discovered that Markov-correlated noise above a threshold memory parameter $\mu_c$ allows maximally entangled Bell inputs to strictly outperform product states.
-After partial analytic progress~\cite{MPV04}, Daems~\cite{Daems07} proved an exact threshold theorem for all two-use qubit ($d=2$) Markov-correlated Pauli channels: every optimal input ensemble is generated either by product states or by maximally entangled states, with no intermediate degree of entanglement ever needed.
+For two consecutive uses of a memoryless qubit Pauli channel, product inputs achieve the two-use Holevo capacity, whereas Macchiavello and Palma~\cite{MP02} discovered that Markov-correlated noise above a threshold memory parameter $\mu_c$ allows maximally entangled Bell inputs to strictly outperform product states.
+After partial analytic progress~\cite{MPV04}, Daems~\cite{Daems07} proved an exact threshold theorem for all two-use qubit ($d=2$) Markov-correlated Pauli channels: the two-use Holevo capacity is always achieved either by product states or by maximally entangled states, with no intermediate degree of entanglement ever needed.
 
-To interpolate between qubits ($d=2$) and bosonic Gaussian memory channels (where intermediate squeezing is optimal~\cite{CCMR05}), Karpov, Daems, and Cerf~\cite{KDC06,KDC06b} introduced the two-use $d$-dimensional discrete Weyl memory channels of quantum depolarizing (QD) and quasi-classical depolarizing (QCD) type with correlated displacement noise and either phase correlations ($\nu=0$), phase anticorrelations ($\nu=1$), or convex mixtures thereof ($\nu \in [0,1]$).
-Restricting attention to diagonal input states $\ket{\psi_0} = \sum_{j=0}^{d-1} \alpha_j e^{i\phi_j}\ket{j,j}$ and comparing product states $\ket{0,0}$ against maximally entangled states $\ket{\Phi_d} = d^{-1/2}\sum_{j=0}^{d-1}\ket{j,j}$, Karpov, Daems, and Cerf observed a strong parity dichotomy between even and odd $d$, found that for phase-correlated ($\nu=0$) QCD channels in sufficiently large even dimensions $\ket{\Phi_d}$ ceases to beat $\ket{0,0}$ altogether, and formulated the central conjecture~\cite{KDC06}:
+To interpolate between qubits ($d=2$) and bosonic Gaussian memory channels (where finite-energy intermediate squeezing is optimal among Gaussian inputs~\cite{CCMR05}), Karpov, Daems, and Cerf~\cite{KDC06,KDC06b} introduced the two-use $d$-dimensional discrete Weyl memory channels of quantum depolarizing (QD) and quasi-classical depolarizing (QCD) type with correlated displacement noise and either phase correlations ($\nu=0$), phase anticorrelations ($\nu=1$), or convex mixtures thereof ($\nu \in [0,1]$).
+Restricting attention to diagonal input states $\ket{\psi_0} = \sum_{j=0}^{d-1} \alpha_j e^{i\phi_j}\ket{j,j}$ and comparing product states $\ket{0,0}$ against the canonical maximally entangled state $\ket{\Phi_d} = d^{-1/2}\sum_{j=0}^{d-1}\ket{j,j}$, Karpov, Daems, and Cerf observed a strong parity dichotomy between even and odd $d$: in~\cite[Figs.~3 to 5]{KDC06} they illustrated QD crossovers at $\eta=0.8$, while in~\cite[Sec.~IV.B and App.~A]{KDC06} and~\cite[pp.~8 to 9, Fig.~3(c)]{KDC06b} they found that for phase-correlated ($\nu=0$) QCD channels in sufficiently large even dimensions the canonical crossover between $\ket{\Phi_d}$ and $\ket{0,0}$ reaches $\mu_c = 1$ (e.g.\ below $d=100$ at $\eta=0.8$ and at low $d$ for $\eta=0.3$), concluding that entanglement provides no advantage in high-dimensional phase-correlated QCD channels.
+At the same time, they formulated the central conjecture~\cite{KDC06}:
 \begin{quote}
 \emph{When entanglement gives an advantage in terms of mutual information over two-use $d$-dimensional correlated discrete Weyl channels, maximally entangled states saturate the channel capacity.}
 \end{quote}
-In the major review by Caruso, Giovannetti, Lupo, and Mancini~\cite{CGLM14}, the $d=2$ resolution~\cite{Daems07} is contrasted with the higher-dimensional models~\cite{KM06,KDC06,KDC06b}, while subsequent works on qudit memory channels~\cite{KMM09} studied coexistence phases between separable and maximally entangled inputs without resolving the $d \ge 3$ optimality conjecture of~\cite{KDC06}.
+In the review by Caruso, Giovannetti, Lupo, and Mancini~\cite{CGLM14}, the $d=2$ resolution~\cite{Daems07} is contrasted with higher-dimensional discrete Weyl models, including Karimipour and Memarzadeh~\cite{KM06} (who studied $U \otimes U^*$ correlations where a maximally entangled input is fixed at full correlation) and Karpov, Daems, and Cerf~\cite{KDC06,KDC06b}.
+Subsequent work by Karimipour, Meghdadi, and Memarzadeh~\cite{KMM09} identified coexistence phases between separable and maximally entangled inputs in a two-qubit Pauli memory subclass, while the $d \ge 3$ conjecture of~\cite{KDC06} remained open.
 
-In this work we provide a complete all-dimension resolution of the Karpov-Daems-Cerf conjecture and establish exact global channel capacity and R\'enyi-entropy theorems across all dimensions $d \ge 2$.
+In this work we refute the Karpov-Daems-Cerf conjecture unconditionally across all even dimensions $d \ge 4$ (and across all composite dimensions $d \ge 4$ admitting a nontrivial symplectic radical in the generalized $k$-correlated model), clarify the precise distinction between the three claims in~\cite{KDC06,KDC06b} (disappearance of the canonical $\ket{\Phi_d}$ crossover, disappearance of all entanglement advantage in high-dimensional QCD, and sufficiency of maximally entangled inputs), and establish exact global two-use Holevo capacity and R\'enyi-entropy theorems across all dimensions $d \ge 2$.
 The mechanism behind the entire phenomenon is symplectic representation theory.
 For a general phase-correlation multiplier $k \in \Z_d$ (where $k=1$ gives phase correlations $\delta_{n',n}$ and $k=-1$ gives phase anticorrelations $\delta_{n',-n}$), the correlated Weyl operators $W_{m,n}^{(k)} = U_{m,n} \otimes U_{m,kn}$ obey the projective commutation relation
 \begin{equation}
@@ -92,30 +98,29 @@ The symplectic form $(k+1)(m'n - mn') \pmod{d}$ has projective radical $R_g \con
 g := \gcd(k+1, d), \qquad r := \frac{d}{g}.
 \end{equation}
 In the Karpov-Daems-Cerf model ($k=1$), $g = \gcd(2, d)$ equals $1$ for odd $d$ and $2$ for even $d$.
-In every even dimension $d = 2m \ge 4$, the irreducible representations of $\{W_{m,n}^{(1)}\}$ have dimension $r = d/2$ rather than $d$, and the minimal-entanglement joint eigenstate of the radical $R_2$ is the rank-$2$ subgroup Bell state
+In every even dimension $d = 2m \ge 4$, the irreducible representations of $\{W_{m,n}^{(1)}\}$ have dimension $r = d/2$ rather than $d$, and the origin basis vector of the explicit Wedderburn decomposition $V_1$ is the canonical rank-$2$ subgroup Bell state
 \begin{equation}
 \label{eq:phi2_intro}
 \ket{\Phi_2} := \frac{1}{\sqrt{2}}\bigl(\ket{0,0} + \ket{m,m}\bigr), \qquad m = \frac{d}{2},
 \end{equation}
 a special case of the canonical rank-$g$ subgroup Bell state $\ket{\Phi_g} = g^{-1/2}\sum_{s=0}^{g-1}\ket{sr,sr}$.
-Crucially, $\ket{\Phi_g}$ achieves the full correlated-noise rank reduction from $d$ to $r = d/g$ (identically for every $\nu \in [0,1]$, because it is simultaneously invariant under $Z^n \otimes Z^{kn}$ and $Z^n \otimes Z^{-n}$), while paying only $\log_2 g$ ebits of entanglement penalty under the independent-noise component $(1-\mu)(\E_1 \otimes \E_1)$ instead of $\log_2 d$ ebits paid by $\ket{\Phi_d}$.
+Unlike product eigenstates of $R_g$, the state $\ket{\Phi_g}$ lies inside a single irreducible subspace $\C^r_{\mathrm{irrep}} \otimes \ket{0}$ of the $(0,0)$ character sector (Theorem~\ref{thm:wedderburn}(3)-(4)), so it achieves the sharp correlated-noise rank reduction from $d$ to $r = d/g$ identically for every $\nu \in [0,1]$ (being fixed by both $\Zmap_k$ and $\Zmap_{-1}$).
+At the same time, its input entanglement entropy is only $\log_2 g$ ebits (strictly less than $\log_2 d$ ebits whenever $1 < g < d$), so its single-use marginals $\rho_A = \rho_B$ have rank $g$ rather than $d$, giving a strictly sharper output spectrum under the independent-noise component $(1-\mu)(\E_1 \otimes \E_1)$ than any maximally entangled state.
 In $d=2$ one has $g = d = 2$, so $\ket{\Phi_2} = \ket{\Phi_d}$ and no gap exists, explaining why Daems's qubit theorem~\cite{Daems07} holds at $d=2$ yet fails immediately at $d=4$ and every higher even dimension.
 
-For example, at the exact benchmark $\eta = 4/5$, $\nu = 0$ studied in Figures~3 to 5 of~\cite{KDC06} for $d=4$ QCD at $\mu=1$, the output von Neumann entropies are
-\begin{align*}
-S\bigl(\E_2^{\mathrm{QCD}}(\proj{0,0})\bigr) &\approx 0.847585\text{ bits}, &
-S\bigl(\E_2^{\mathrm{QCD}}(\proj{\Phi_4})\bigr) &= 1.000000\text{ bit}, \\
-S\bigl(\E_2^{\mathrm{QCD}}(\proj{\Phi_2})\bigr) &\approx 0.468996\text{ bits},
-\end{align*}
-so $\ket{\Phi_2}$ not only strictly outperforms both $\ket{0,0}$ and $\ket{\Phi_4}$ by $+0.378589$ bits, but by Theorem~\ref{thm:mu1_qcd}(c) is in fact the \emph{global} capacity-achieving input state over all $\rho \in \Dset(\C^4 \otimes \C^4)$.
-Similarly, in $d=4$ QD at $\eta = 4/5$, $\nu=0$, $\mu = 7/10$, $\ket{\Phi_2}$ strictly beats both $\ket{0,0}$ ($1.287839$ bits) and $\ket{\Phi_4}$ ($1.190272$ bits) with output entropy $1.141333$ bits ($+0.048938$ bits gain).
+For example, at the Karpov-Daems-Cerf benchmark $\eta = 4/5$, $\nu = 0$ in $d = 4$:
+\begin{itemize}
+\item In QCD at $\mu = 19/20$, $\ket{\Phi_2}$ achieves output von Neumann entropy $S(\E_2^{\mathrm{QCD}}(\proj{\Phi_2})) \approx 0.729389$ bits, strictly beating \emph{every} separable state ($\min_{\rho \in \SEP} S \ge 0.889964$ bits) and \emph{every} maximally entangled state ($\min_{M \in \ME} S \ge 0.777790$ bits), with a certified all-input gain of at least $+0.048400$ bits.
+At full correlation $\mu = 1, \nu = 0$, $\ket{\Phi_2}$ achieves $0.468996$ bits (global capacity by Theorem~\ref{thm:mu1_qcd}(3), beating $\ket{0,0}$ at $0.847585$ bits and $\ket{\Phi_4}$ at $1.000000$ bit by $+0.378589$ bits, while tying the non-canonical maximally entangled reflection state $\ket{\Psi_1} = \frac{1}{2}(\ket{0,0}+\ket{3,1}+\ket{2,2}+\ket{1,3})$ at that single boundary point).
+\item In QD at $\mu = 7/10$, $\ket{\Phi_2}$ achieves output entropy $1.141333$ bits, strictly beating \emph{every} separable state ($\min_{\rho \in \SEP} S = S(\proj{0,0}) \approx 1.287839$ bits) and \emph{every} maximally entangled state ($\min_{M \in \ME} S = S(\proj{\Phi_4}) \approx 1.190272$ bits), with exact gain $+0.048938$ bits.
+\end{itemize}
 
 The paper is organized as follows.
 Section~\ref{sec:model} defines the generalized $k$-correlated QD and QCD channels and derives their exact closed-form operator representations.
 Section~\ref{sec:wedderburn} proves Theorem~\ref{thm:wedderburn} (explicit unitary Wedderburn decomposition $V_k$, sharp majorization ceiling for $\T_k$, and $\nu$-invariance of $\ket{\Phi_g}$).
-Section~\ref{sec:refutation} proves Theorem~\ref{thm:refutation} (exact closed-form spectra, strict all-dimension Schur majorization $\ket{\Phi_g} \succ_{\mathrm{strict}} \ket{\Phi_d}$, persistent asymptotic gain $(1-\eta)\log_2 g$, and complete refutation of the Karpov-Daems-Cerf conjecture and vanishing-advantage claim).
-Section~\ref{sec:exact_cap} proves Theorems~\ref{thm:mu1_qd}, \ref{thm:mu1_qcd}, and~\ref{thm:odd_coprime} (exact global two-use capacities, all-R\'enyi and min-/R\'enyi-$2$ optima, the sharp $\nu = \lvert \eta \rvert$ phase boundary, and exact coprime/odd-$d$ min-entropy optimality).
-Section~\ref{sec:verification} summarizes the certified numerical tables, figures, and five-layer verification architecture (exact-$\Q$ zero-float intervals, $50$-digit arithmetic, adversarial tests, and pure-\texttt{Init} Lean~4.36.0), with full reproducibility details in Appendix~\ref{app:repro}.
+Section~\ref{sec:refutation} proves Lemma~\ref{lem:flat_tail} and Theorem~\ref{thm:refutation} (exact closed-form spectra, universal separable and maximally entangled bounds, strict all-dimension Schur majorization over all maximally entangled states, reflection-state boundary analysis, persistent asymptotic gain $(1-\eta)\log_2 g$, and complete refutation of the Karpov-Daems-Cerf conjecture and vanishing-advantage claim).
+Section~\ref{sec:exact_cap} proves Theorems~\ref{thm:mu1_qd}, \ref{thm:mu1_qcd}, and~\ref{thm:odd_coprime} (exact global two-use Holevo capacities, all-R\'enyi and min-/R\'enyi-$2$ optima via a full-space three-projection factorization, the sharp $\nu = \lvert \eta \rvert$ phase boundary, and exact coprime/odd-$d$ min-entropy optimality).
+Section~\ref{sec:verification} presents the certified numerical tables, figures, and five-layer verification architecture, with full reproducibility details in Appendix~\ref{app:repro}.
 
 \section{Channel Definitions and Exact Operator Identities}
 \label{sec:model}
@@ -154,15 +159,17 @@ q_{0,0} = p := \eta + \frac{1-\eta}{d^2}, \qquad q_{m,n} = q := \frac{1-\eta}{d^
 q_{0,n} = p := \frac{\eta}{d} + \frac{1-\eta}{d^2}, \qquad q_{m,n} = q := \frac{1-\eta}{d^2} \quad \text{for } m \neq 0.
 \]
 \end{enumerate}
+Whenever $\gcd(k, d) = 1$ (in particular for $k = 1$ and $k = -1$), both single-use marginals of~\eqref{eq:pmn_def} equal $q_{m,n}$; for noninvertible $k$ ($\gcd(k, d) > 1$), \eqref{eq:E2_def} still defines a valid Weyl-covariant completely positive trace-preserving two-use memory channel whose second single-use marginal is the pushforward of $q_{m,n}$ under $(m,n) \mapsto (m, kn \bmod d)$.
 \end{definition}
 
-Because $\E_2^{(k)}$ commutes with conjugation by every $U_{a,b} \otimes U_{a',b'}$, the standard Weyl-covariance argument~\cite{Holevo98,SW97,KDC06} applies verbatim: for any input state $\rho$, the uniform ensemble $\bigl\{d^{-2}, (U_{a,b}\otimes U_{a',b'})\rho(U_{a,b}^\dagger \otimes U_{a',b'}^\dagger)\bigr\}$ has maximally mixed average output $d^{-2}I_{d^2}$, so the two-use Holevo (one-shot classical) capacity is exactly
+Because $\E_2^{(k)}$ commutes with conjugation by every $U_{a,b} \otimes U_{a',b'}$ ($(a,b,a',b') \in \Z_d^4$), the standard Weyl-covariance argument~\cite{Holevo98,SW97,FH05,KDC06} applies verbatim: for any input state $\rho$, the uniform ensemble $\bigl\{d^{-4},\, (U_{a,b}\otimes U_{a',b'})\rho(U_{a,b}^\dagger \otimes U_{a',b'}^\dagger)\bigr\}_{a,b,a',b' \in \Z_d}$ has maximally mixed average output $d^{-2}I_{d^2}$, so the two-use Holevo (one-shot classical) capacity $\chi(\E_2^{(k)})$ is exactly
 \begin{equation}
 \label{eq:capacity_formula}
-C_2\bigl(\E_2^{(k)}\bigr) = \log_2(d^2) - \min_{\rho \in \Dset(\C^d \otimes \C^d)} S\bigl(\E_2^{(k)}(\rho)\bigr),
+C_2\bigl(\E_2^{(k)}\bigr) := \chi\bigl(\E_2^{(k)}\bigr) = \log_2(d^2) - \min_{\rho \in \Dset(\C^d \otimes \C^d)} S\bigl(\E_2^{(k)}(\rho)\bigr),
 \end{equation}
 where $S(\sigma) = -\Tr(\sigma \log_2 \sigma)$ is the von Neumann entropy in bits and $\Dset(\Hcal)$ denotes the set of density operators on $\Hcal$.
-By concavity of $S$, the minimum is attained on pure states $\rho = \proj{\psi}$.
+Throughout this paper, ``two-use capacity'' refers to the two-use Holevo capacity~\eqref{eq:capacity_formula} (as in~\cite{MP02,Daems07,KDC06}), distinct from the asymptotically regularized multi-block capacity.
+By concavity of $S$, the minimum in~\eqref{eq:capacity_formula} is attained on pure states $\rho = \proj{\psi}$.
 
 To expose the operator-algebraic structure of~\eqref{eq:E2_def}, define for every $s \in \Z_d$ the correlated Weyl twirl $\T_s$ and the correlated phase-pinching map $\Zmap_s$ on $\Bcal(\C^d \otimes \C^d)$:
 \begin{equation}
@@ -171,7 +178,7 @@ To expose the operator-algebraic structure of~\eqref{eq:E2_def}, define for ever
 \Zmap_s(\rho) := \frac{1}{d} \sum_{n=0}^{d-1} (Z^n \otimes Z^{sn})\,\rho\,(Z^{-n} \otimes Z^{-sn}),
 \end{equation}
 where $W_{m,n}^{(s)} := U_{m,n} \otimes U_{m,sn}$.
-Write $\E_1^{\mathrm{QD}}(X) = \eta X + \frac{1-\eta}{d}\Tr(X) I_d$ and $\E_1^{\mathrm{QCD}}(X) = \eta\Diag(X) + \frac{1-\eta}{d}\Tr(X) I_d$, where $\Diag(X) = \sum_{j=0}^{d-1} \ketbra{j}{j} X \ketbra{j}{j}$.
+Write $\E_1^{\mathrm{QD}}(X) = \eta X + \frac{1-\eta}{d}\Tr(X) I_d$ and $\E_1^{\mathrm{QCD}}(X) = \eta\Diag(X) + \frac{1-\eta}{d}\Tr(X) I_d$, where $\Diag(X) = \sum_{j=0}^{d-1} \ketbra{j}{j} X \ketbra{j}{j}$ and $\Diag_2 := \Diag \otimes \Diag$.
 
 \begin{proposition}[Exact closed-form channel operator identities]
 \label{prop:closed_form}
@@ -180,8 +187,10 @@ For every $d \ge 2$, $k \in \Z_d$, $\mu,\nu \in [0,1]$, $\rho \in \Bcal(\C^d \ot
 \label{eq:QD_op}
 \E_2^{\mathrm{QD},k}(\rho) &= (1-\mu)(\E_1^{\mathrm{QD}} \otimes \E_1^{\mathrm{QD}})(\rho) + \mu\Bigl[\eta\,\rho + (1-\eta)\bigl((1-\nu)\T_k(\rho) + \nu\T_{-1}(\rho)\bigr)\Bigr], \\
 \label{eq:QCD_op}
-\E_2^{\mathrm{QCD},k}(\rho) &= (1-\mu)(\E_1^{\mathrm{QCD}} \otimes \E_1^{\mathrm{QCD}})(\rho) \nonumber \\
+\begin{split}
+\E_2^{\mathrm{QCD},k}(\rho) &= (1-\mu)(\E_1^{\mathrm{QCD}} \otimes \E_1^{\mathrm{QCD}})(\rho) \\
 &\quad + \mu\Bigl[\eta\bigl((1-\nu)\Zmap_k(\rho) + \nu\Zmap_{-1}(\rho)\bigr) + (1-\eta)\bigl((1-\nu)\T_k(\rho) + \nu\T_{-1}(\rho)\bigr)\Bigr].
+\end{split}
 \end{align}
 In computational-basis matrix entries $\rho_{a,b;c,e} := \bra{a,b}\rho\ket{c,e}$, the maps $\Zmap_s$ and $\T_s$ act as
 \begin{equation}
@@ -252,10 +261,10 @@ which has exact Schmidt rank $g$ and entanglement entropy $\log_2 g$ ebits.
 Its shifted translates $\ket{\Phi_{g,j}} := (X^j \otimes X^j)\ket{\Phi_g}$ ($j = 0,\dots,r-1$) are mutually orthonormal and satisfy
 \begin{equation}
 \label{eq:Phig_nu_inv}
-\begin{aligned}
+\begin{split}
 \Zmap_k(\proj{\Phi_g}) &= \Zmap_{-1}(\proj{\Phi_g}) = \proj{\Phi_g}, \\
 \T_k(\proj{\Phi_g}) &= \T_{-1}(\proj{\Phi_g}) = \frac{g}{d}\sum_{j=0}^{r-1} \proj{\Phi_{g,j}}.
-\end{aligned}
+\end{split}
 \end{equation}
 Consequently, $\ket{\Phi_g}$ attains equality in~\eqref{eq:Tk_maj} and the entire output state $\E_2^{\mathrm{QD},k}(\proj{\Phi_g})$ (respectively $\E_2^{\mathrm{QCD},k}(\proj{\Phi_g})$) is completely independent of $\nu \in [0,1]$.
 \end{enumerate}
@@ -329,13 +338,14 @@ Dividing by $m + n > 0$ gives $S_{r+m} \ge T_{r+m}$.
 Applying the same argument separately to each constant block $\{r+1,\dots,d\}$ and $\{d+1,\dots,N\}$ proves the two-block extension.
 \end{proof}
 
-We now compute the exact closed-form output spectra for $\ket{0,0}$, $\ket{\Phi_g}$, and $\ket{\Phi_d}$, and prove our main refutation theorem.
+Let $\SEP \subset \Dset(\C^d \otimes \C^d)$ denote the compact convex set of all separable bipartite states, and let $\ME := \{\proj{\Psi} \in \Dset(\C^d \otimes \C^d) : \Tr_B(\proj{\Psi}) = \Tr_A(\proj{\Psi}) = d^{-1}I_d\}$ denote the compact manifold of all maximally entangled pure states (every maximally entangled state is locally unitarily equivalent to $\ket{\Phi_d}$, i.e., $(U \otimes I_d)\ket{\Phi_d}$ for $U \in U(d)$).
+We now prove our main refutation theorem, establishing universal optimality bounds over \emph{all} separable states and \emph{all} maximally entangled states.
 
 \begin{theorem}[All-dimension refutation of the Karpov-Daems-Cerf conjecture and vanishing-advantage claim]
 \label{thm:refutation}
 Let $d \ge 4$ and $k \in \Z_d$ be such that $1 < g := \gcd(k+1, d) < d$, and set $r := d/g \ge 2$.
-(In particular, for the Karpov-Daems-Cerf channel $k=1$, this holds in every even dimension $d = 2m \ge 4$ with $g = 2$, $r = m$, and $\ket{\Phi_2} = \frac{1}{\sqrt{2}}(\ket{0,0} + \ket{m,m})$.)
-Set $a := (1-\eta)/d$, $b := (1-\mu)a^2$, $c := (1-\mu)\eta a$, $u := (1-\mu)\eta^2 + \mu\eta$, and $w := \mu(1-\eta)g/d$.
+(In particular, for the original Karpov-Daems-Cerf channel $k=1$, this holds in every even dimension $d = 2m \ge 4$ with $g = 2$, $r = m$, and $\ket{\Phi_2} = \frac{1}{\sqrt{2}}(\ket{0,0} + \ket{m,m})$.)
+Set $a := (1-\eta)/d$, $b := (1-\mu)a^2$, $c := (1-\mu)\eta a$, $e := (1-\mu)\eta^2$, $u := e + \mu\eta$, $v := \mu\eta$, and $w := \mu(1-\eta)g/d$.
 \begin{enumerate}
 \item \textbf{Exact closed-form spectra.}
 For every $\mu, \nu \in [0,1]$ and every valid $\eta$, the output spectra (eigenvalues with multiplicities summing to $d^2$) are:
@@ -357,141 +367,225 @@ For every $\mu, \nu \in [0,1]$ and every valid $\eta$, the output spectra (eigen
 \bigl[w + b\bigr]^{\times (r-1)},\;\;
 \bigl[b\bigr]^{\times ((d-g)^2 - (r-1))}.
 \end{equation}
-\item For $\ket{\Phi_g}$ under $\E_2^{\mathrm{QCD},k}$ (independent of $\nu \in [0,1]$), with $e := (1-\mu)\eta^2$:
+\item For $\ket{\Phi_g}$ under $\E_2^{\mathrm{QCD},k}$ (independent of $\nu \in [0,1]$):
 \begin{equation}
 \label{eq:spec_qcd_phig}
-\begin{aligned}
-&\bigl[\tfrac{e}{g} + \tfrac{2}{g}c + b + \mu\eta + w\bigr]^{\times 1},\;\;
+\begin{split}
+&\bigl[\tfrac{e}{g} + \tfrac{2}{g}c + b + v + w\bigr]^{\times 1},\;\;
 \bigl[\tfrac{e}{g} + \tfrac{2}{g}c + b\bigr]^{\times (g-1)},\;\;
 \bigl[\tfrac{2}{g}c + b\bigr]^{\times g(g-1)}, \\
 &\bigl[\tfrac{1}{g}c + b\bigr]^{\times 2g(d-g)},\;\;
 \bigl[w + b\bigr]^{\times (r-1)},\;\;
 \bigl[b\bigr]^{\times ((d-g)^2 - (r-1))}.
-\end{aligned}
+\end{split}
 \end{equation}
-\item For $\ket{\Phi_d}$ at $\nu = 0$:
+\item For the canonical maximally entangled state $\ket{\Phi_d}$ at $\nu = 0$:
 \begin{align}
 \label{eq:spec_qd_phid}
+\begin{split}
 \spec\bigl(\E_2^{\mathrm{QD},k}(\proj{\Phi_d})\big|_{\nu=0}\bigr) &=
 \bigl[u + w + \tfrac{2}{d}c + b\bigr]^{\times 1},\;
-\bigl[w + \tfrac{2}{d}c + b\bigr]^{\times (r-1)}, \nonumber \\
-&\quad \bigl[\tfrac{2}{d}c + b\bigr]^{\times (d^2-r)}, \\
+\bigl[w + \tfrac{2}{d}c + b\bigr]^{\times (r-1)}, \\
+&\quad \bigl[\tfrac{2}{d}c + b\bigr]^{\times (d^2-r)},
+\end{split} \\
 \label{eq:spec_qcd_phid}
+\begin{split}
 \spec\bigl(\E_2^{\mathrm{QCD},k}(\proj{\Phi_d})\big|_{\nu=0}\bigr) &=
 \bigl[\tfrac{e}{d} + \tfrac{2}{d}c + b + \mu\tfrac{g}{d}\bigr]^{\times r},\;
-\bigl[\tfrac{e}{d} + \tfrac{2}{d}c + b\bigr]^{\times (d-r)}, \nonumber \\
+\bigl[\tfrac{e}{d} + \tfrac{2}{d}c + b\bigr]^{\times (d-r)}, \\
 &\quad \bigl[\tfrac{2}{d}c + b\bigr]^{\times (d^2-d)}.
+\end{split}
 \end{align}
 Moreover, at $\mu = 1$ and arbitrary $\nu \in [0,1]$, $\spec(\E_2^{\mathrm{QCD},k}(\proj{\Phi_d})\big|_{\mu=1}) = \bigl[\nu + (1-\nu)\frac{g}{d}\bigr]^{\times 1},\; \bigl[(1-\nu)\frac{g}{d}\bigr]^{\times (r-1)},\; \bigl[0\bigr]^{\times (d^2-r)}$ (independent of $\eta$).
 \end{itemize}
 
-\item \textbf{Strict all-dimension Schur majorization over maximally entangled states.}
-For every $\eta \in (0,1)$:
+\item \textbf{Strict all-dimension Schur majorization over \emph{all} maximally entangled states.}
+For every $\eta \in (0,1)$, every $\mu \in [0,1)$, and \emph{every} maximally entangled state $M \in \ME$:
 \begin{align}
-\label{eq:maj_qd_phig}
-\spec\bigl(\E_2^{\mathrm{QD},k}(\proj{\Phi_d})\big|_{\nu=0}\bigr) &\prec_{\mathrm{strict}} \spec\bigl(\E_2^{\mathrm{QD},k}(\proj{\Phi_g})\bigr) \qquad (\forall \mu \in [0,1)), \\
-\label{eq:maj_qcd_phig}
-\spec\bigl(\E_2^{\mathrm{QCD},k}(\proj{\Phi_d})\big|_{\nu=0}\bigr) &\prec_{\mathrm{strict}} \spec\bigl(\E_2^{\mathrm{QCD},k}(\proj{\Phi_g})\bigr) \qquad (\forall \mu \in [0,1]).
+\label{eq:maj_qd_allme}
+\spec\bigl(\E_2^{\mathrm{QD},k}(M)\big|_{\nu=0}\bigr)
+&\prec \spec\bigl(\E_2^{\mathrm{QD},k}(\proj{\Phi_d})\big|_{\nu=0}\bigr)
+\prec_{\mathrm{strict}} \spec\bigl(\E_2^{\mathrm{QD},k}(\proj{\Phi_g})\bigr), \\
+\label{eq:maj_qcd_allme}
+\spec\bigl(\E_2^{\mathrm{QCD},k}(M)\big|_{\nu=0}\bigr)
+&\prec \lambda^{\ME}(d,g,\mu,\eta)
+\prec_{\mathrm{strict}} \spec\bigl(\E_2^{\mathrm{QCD},k}(\proj{\Phi_g})\bigr),
 \end{align}
-Furthermore, in the QCD channel at $\mu = 1$, strict majorization $\spec(\E_2^{\mathrm{QCD},k}(\proj{\Phi_d})) \prec_{\mathrm{strict}} \spec(\E_2^{\mathrm{QCD},k}(\proj{\Phi_g}))$ holds across the entire interval $\nu \in [0, \eta)$.
-
-\item \textbf{Strict majorization over product states at $\mu = 1$ and persistent asymptotic capacity gain.}
-For both QD and QCD channels, every $\eta \in (0,1)$, and every $\nu \in [0,1]$,
+where $\lambda^{\ME}(d,g,\mu,\eta)$ is the universal QCD maximally entangled majorization ceiling
 \begin{equation}
-\label{eq:maj_mu1_prod}
-\spec\bigl(\E_2^{(k)}(\proj{0,0})\big|_{\mu=1}\bigr) \prec_{\mathrm{strict}} \spec\bigl(\E_2^{(k)}(\proj{\Phi_g})\big|_{\mu=1}\bigr),
+\label{eq:lambda_ME_qcd}
+\begin{split}
+\lambda^{\ME} := \Bigl(&\bigl[\tfrac{e}{d} + \tfrac{2}{d}c + b + v + w\bigr]^{\times 1},\;
+\bigl[\tfrac{e}{d} + \tfrac{2}{d}c + b + w\bigr]^{\times (r-1)}, \\
+&\bigl[\tfrac{e}{d} + \tfrac{2}{d}c + b\bigr]^{\times (d-r)},\;
+\bigl[\tfrac{2}{d}c + b\bigr]^{\times (d^2-d)}\Bigr).
+\end{split}
 \end{equation}
-and the exact von Neumann mutual information advantage at $\mu = 1$ satisfies
+Furthermore, against KDC's canonical state $\ket{\Phi_d}$ in QCD at $\mu = 1$, strict majorization of $\E_2^{\mathrm{QCD},k}(\proj{\Phi_d})$ by $\E_2^{\mathrm{QCD},k}(\proj{\Phi_g})$ also holds for every $\nu \in [0, \eta)$.
+(By contrast, when $\gcd(k,d) = 1$, the maximally entangled reflection state $\ket{\Psi_k} := d^{-1/2}\sum_{b=0}^{d-1}\ket{-kb \bmod d,\, b}$ achieves the same spectrum as $\ket{\Phi_g}$ at the single boundary point $(\mu,\nu) = (1,0)$, while strictly losing to $\ket{\Phi_g}$ for every $\mu \in [0,1)$ at $\nu=0$ by~\eqref{eq:maj_qd_allme}-\eqref{eq:maj_qcd_allme} and strictly losing in R\'enyi-$2$ entropy at $\mu=1, 0 < \nu < \eta < 1$ by Corollary~\ref{cor:mu1_s2_gap}.)
+
+\item \textbf{Universal separable bounds and persistent asymptotic capacity gain.}
+For both QD and QCD channels, every $\eta \in [0,1]$, every $\nu \in [0,1]$, and \emph{every} separable state $\rho_{\mathrm{sep}} \in \SEP$:
+\begin{itemize}
+\item At $\mu = 1$, full separable majorization holds:
+\begin{equation}
+\label{eq:maj_mu1_allsep}
+\begin{split}
+\spec\bigl(\E_2^{(k)}(\rho_{\mathrm{sep}})\big|_{\mu=1}\bigr)
+&\prec \spec\bigl(\E_2^{(k)}(\proj{0,0})\big|_{\mu=1}\bigr) \\
+&\prec_{\mathrm{strict}} \spec\bigl(\E_2^{(k)}(\proj{\Phi_g})\big|_{\mu=1}\bigr) \qquad (\eta \in (0,1)).
+\end{split}
+\end{equation}
+\item For all $\mu \in [0,1]$, concavity of von Neumann entropy $S$ yields the global separable lower bound
+\begin{equation}
+\label{eq:sep_concavity_lb}
+\min_{\rho_{\mathrm{sep}} \in \SEP} S\bigl(\E_2^{(k)}(\rho_{\mathrm{sep}})\bigr)
+\ge (2 - \mu)\, S_{\mathrm{single}}(d,\eta),
+\end{equation}
+where $S_{\mathrm{single}}(d,\eta) := S(\eta + a, a^{\times(d-1)})$ is the minimum single-use output entropy.
+\item For $\E_2^{\mathrm{QD},k}$ with $\gcd(k, d) = 1$ (including $k=1$ and $d=9, k=2$), $\ket{0,0}$ attains the exact global separable von Neumann minimum across all $\mu, \nu, \eta \in [0,1]$:
+\begin{equation}
+\label{eq:sep_qd_exact}
+\min_{\rho_{\mathrm{sep}} \in \SEP} S\bigl(\E_2^{\mathrm{QD},k}(\rho_{\mathrm{sep}})\bigr)
+= S\bigl(\E_2^{\mathrm{QD},k}(\proj{0,0})\bigr).
+\end{equation}
+\end{itemize}
+Moreover, the exact von Neumann mutual information advantage of $\ket{\Phi_g}$ over all separable states at $\mu = 1$ satisfies
 \begin{equation}
 \label{eq:asym_gain}
-\begin{aligned}
-\Delta I_{\mu=1}(d, g, \eta) &:= I\bigl(\E_2^{(k)}(\proj{\Phi_g})\bigr)_{\mu=1} - I\bigl(\E_2^{(k)}(\proj{0,0})\bigr)_{\mu=1} \\
+\begin{split}
+\Delta I_{\mu=1}(d, g, \eta)
+&:= I\bigl(\E_2^{(k)}(\proj{\Phi_g})\bigr)_{\mu=1} - \max_{\rho_{\mathrm{sep}} \in \SEP} I\bigl(\E_2^{(k)}(\rho_{\mathrm{sep}})\bigr)_{\mu=1} \\
 &= (1-\eta)\log_2 g + \frac{(g-1)(1-\eta)}{d}\log_2 d + O\!\Bigl(\frac{1}{d}\Bigr)
-\end{aligned}
+\end{split}
 \end{equation}
 as $r = d/g \to \infty$ for fixed $g \ge 2$ and $\eta \in (0,1)$.
-In particular, for the Karpov-Daems-Cerf channel ($k=1$, $g=2$, even $d \ge 4$), $\lim_{d\to\infty,\,2\mid d} \Delta I_{\mu=1}(d, 2, \eta) = 1 - \eta > 0$ bits, refuting the claim of~\cite[Sec.~IV.B]{KDC06} that the entanglement advantage in $\nu=0$ QCD channels vanishes at finite even $d$.
+In particular, for the Karpov-Daems-Cerf channel ($k=1$, $g=2$, even $d \ge 4$), $\lim_{d\to\infty,\,2\mid d} \Delta I_{\mu=1}(d, 2, \eta) = 1 - \eta > 0$ bits, refuting the claim of~\cite[Sec.~IV.B]{KDC06} and~\cite[pp.~8 to 9]{KDC06b} that all entanglement advantage in $\nu=0$ QCD channels disappears in high even dimensions.
 
 \item \textbf{Unconditional refutation of the Karpov-Daems-Cerf conjecture across all even $d \ge 4$.}
-For every $d \ge 4$ and $k \in \Z_d$ with $1 < g = \gcd(k+1, d) < d$, every $\eta \in (0,1)$, and every continuous strictly Schur-concave entropy functional $F$ (in particular, von Neumann entropy $S$ and all R\'enyi entropies $S_\alpha$, $\alpha \in (0,\infty)$):
-\begin{itemize}
-\item For $\E_2^{\mathrm{QCD},k}$: at $\mu = 1$ and every $\nu \in [0,\eta)$ (and by continuity on a non-empty open neighborhood in $(0,1] \times [0,\eta)$),
-\[
-F\bigl(\E_2^{\mathrm{QCD},k}(\proj{\Phi_g})\bigr) < \min\Bigl\{F\bigl(\E_2^{\mathrm{QCD},k}(\proj{0,0})\bigr),\; F\bigl(\E_2^{\mathrm{QCD},k}(\proj{\Phi_d})\bigr)\Bigr\}.
-\]
-\item For $\E_2^{\mathrm{QD},k}$: there exists $\mu_0 = \mu_0(d,g,\eta,F) < 1$ and, for each $\mu \in (\mu_0, 1)$, a positive $\nu_0(\mu) > 0$ such that for all $(\mu,\nu) \in (\mu_0,1) \times [0, \nu_0(\mu))$,
-\[
-F\bigl(\E_2^{\mathrm{QD},k}(\proj{\Phi_g})\bigr) < \min\Bigl\{F\bigl(\E_2^{\mathrm{QD},k}(\proj{0,0})\bigr),\; F\bigl(\E_2^{\mathrm{QD},k}(\proj{\Phi_d})\bigr)\Bigr\}.
-\]
-\item For min-entropy $S_\infty(\sigma) = -\log_2 \lambda_{\max}(\sigma)$ in $\E_2^{\mathrm{QD},k}$ at $\nu=0$, the exact $d$-independent window in which $\ket{\Phi_g}$ strictly beats both $\ket{0,0}$ and $\ket{\Phi_d}$ is
+For every $d \ge 4$ and $k \in \Z_d$ with $1 < g = \gcd(k+1, d) < d$, every $\eta \in (0,1)$, and every fixed continuous strictly Schur-concave entropy functional $F$ (in particular, von Neumann entropy $S$ and all R\'enyi entropies $S_\alpha$, $\alpha \in (0,\infty)$), there exist $\mu_0 = \mu_0(d,g,\eta,F) < 1$ and, for each $\mu \in (\mu_0, 1)$, a positive $\nu_0(\mu) = \nu_0(d,k,\mu,\eta,F) > 0$ such that for both QD and QCD channels and all $(\mu,\nu) \in (\mu_0, 1) \times [0, \nu_0(\mu))$,
+\begin{equation}
+\label{eq:strict_refutation}
+F\bigl(\E_2^{(k)}(\proj{\Phi_g})\bigr)
+< \min\Bigl\{\min_{\rho_{\mathrm{sep}} \in \SEP} F\bigl(\E_2^{(k)}(\rho_{\mathrm{sep}})\bigr),\;
+\min_{M \in \ME} F\bigl(\E_2^{(k)}(M)\bigr)\Bigr\}.
+\end{equation}
+In addition, for min-entropy $S_\infty(\sigma) = -\log_2 \lambda_{\max}(\sigma)$ in $\E_2^{\mathrm{QD},k}$ at $\nu=0$, the exact $d$-independent window in which $\ket{\Phi_g}$ strictly beats both $\ket{0,0}$ and every $M \in \ME$ is
 \begin{equation}
 \label{eq:lmax_window}
 \frac{2\eta}{g + 2\eta} < \mu < 1.
 \end{equation}
-\end{itemize}
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
 (1) For $\ket{0,0}$, all terms in~\eqref{eq:QD_op} and~\eqref{eq:QCD_op} are diagonal in the computational basis $\ket{i,j}$ and coincide because $\Diag(\proj{0}) = \proj{0}$ and $\Zmap_s(\proj{0,0}) = \proj{0,0}$, yielding~\eqref{eq:spec_prod} directly.
 
-For $\ket{\Phi_g}$, write $S := \{sr : s = 0,\dots,g-1\} \subset \Z_d$ and $V_0 := \operatorname{span}\{\ket{sr,sr} : s \in \Z_g\}$.
-The reduced states are $\rho_A = \rho_B = \Diag(\rho_A) = \frac{1}{g}\sum_{s\in\Z_g}\proj{sr}$, so $\rho_A \otimes I + I \otimes \rho_B$ is diagonal in the computational basis with eigenvalue $2/g$ on $\ket{i,j}$ for $i,j \in S$ ($g^2$ states, including all of $V_0$), eigenvalue $1/g$ on $\ket{i,j}$ when exactly one of $i,j$ lies in $S$ ($2g(d-g)$ states), and eigenvalue $0$ when $i,j \notin S$ ($(d-g)^2$ states).
-In particular, $\rho_A \otimes I + I \otimes \rho_B = \frac{2}{g}I_{V_0}$ on $V_0$ and $\Diag(\proj{\Phi_g}) = \frac{1}{g}I_{V_0}$ on $V_0$.
-Meanwhile, by~\eqref{eq:Phig_nu_inv}, $\Zmap_k(\proj{\Phi_g}) = \Zmap_{-1}(\proj{\Phi_g}) = \proj{\Phi_g}$ acts as rank-$1$ projector inside $V_0$, and $\T_k(\proj{\Phi_g}) = \T_{-1}(\proj{\Phi_g}) = \frac{g}{d}\proj{\Phi_g} + \frac{g}{d}\sum_{j=1}^{r-1}\proj{\Phi_{g,j}}$, where each $\ket{\Phi_{g,j}}$ ($1 \le j \le r-1$) is supported entirely on $\{(sr+j, sr+j) : s \in \Z_g\} \subset (\Z_d \setminus S)^2$.
+For $\ket{\Phi_g}$, write $S_{\mathrm{sub}} := \{sr : s = 0,\dots,g-1\} \subset \Z_d$ and $V_0 := \operatorname{span}\{\ket{sr,sr} : s \in \Z_g\}$.
+The reduced states are $\rho_A = \rho_B = \Diag(\rho_A) = \frac{1}{g}\sum_{s\in\Z_g}\proj{sr}$, so $\rho_A \otimes I + I \otimes \rho_B$ is diagonal in the computational basis with eigenvalue $2/g$ on $\ket{i,j}$ for $i,j \in S_{\mathrm{sub}}$ ($g^2$ states, including all of $V_0$), eigenvalue $1/g$ when exactly one of $i,j$ lies in $S_{\mathrm{sub}}$ ($2g(d-g)$ states), and eigenvalue $0$ when $i,j \notin S_{\mathrm{sub}}$ ($(d-g)^2$ states).
+In particular, $\rho_A \otimes I + I \otimes \rho_B = \frac{2}{g}I_{V_0}$ and $\Diag_2(\proj{\Phi_g}) = \frac{1}{g}I_{V_0}$ on $V_0$.
+Meanwhile, by~\eqref{eq:Phig_nu_inv}, $\Zmap_k(\proj{\Phi_g}) = \Zmap_{-1}(\proj{\Phi_g}) = \proj{\Phi_g}$ acts as a rank-$1$ projector inside $V_0$, and $\T_k(\proj{\Phi_g}) = \T_{-1}(\proj{\Phi_g}) = \frac{g}{d}\proj{\Phi_g} + \frac{g}{d}\sum_{j=1}^{r-1}\proj{\Phi_{g,j}}$, where each $\ket{\Phi_{g,j}}$ ($1 \le j \le r-1$) is supported entirely on $\{(sr+j, sr+j) : s \in \Z_g\} \subset (\Z_d \setminus S_{\mathrm{sub}})^2$.
 Hence all operators in~\eqref{eq:QD_op} and~\eqref{eq:QCD_op} commute simultaneously on $\proj{\Phi_g}$.
-Reading off the eigenvalues on $\ket{\Phi_g}$ (mult.\ $1$), $V_0 \cap \ket{\Phi_g}^\perp$ (mult.\ $g-1$), $\{\ket{s_1 r, s_2 r} : s_1 \neq s_2\}$ (mult.\ $g(g-1)$), the $2g(d-g)$ single-$S$ states, $\{\ket{\Phi_{g,j}}\}_{j=1}^{r-1}$ (mult.\ $r-1$), and the remaining $(d-g)^2 - (r-1)$ states orthogonal to $\ket{\Phi_{g,j}}$ inside $(\Z_d\setminus S)^2$ yields~\eqref{eq:spec_qd_phig} and~\eqref{eq:spec_qcd_phig}.
-(Note that $(d-g)^2 \ge r-1$ because $g \ge 2$ and $r \ge 2$ imply $(g-1)(r-1) \ge 1 \implies r - 1 \le d - g \le (d-g)^2$, and the multiplicities sum to $g^2 + 2g(d-g) + (d-g)^2 = d^2$.)
+Reading off the eigenvalues on $\ket{\Phi_g}$ (mult.\ $1$), $V_0 \cap \ket{\Phi_g}^\perp$ (mult.\ $g-1$), $\{\ket{s_1 r, s_2 r} : s_1 \neq s_2\}$ (mult.\ $g(g-1)$), the $2g(d-g)$ single-$S_{\mathrm{sub}}$ states, $\{\ket{\Phi_{g,j}}\}_{j=1}^{r-1}$ (mult.\ $r-1$), and the remaining $(d-g)^2 - (r-1)$ states orthogonal to $\ket{\Phi_{g,j}}$ inside $(\Z_d\setminus S_{\mathrm{sub}})^2$ yields~\eqref{eq:spec_qd_phig} and~\eqref{eq:spec_qcd_phig}.
+(Note that $(d-g)^2 \ge r-1$ because $g, r \ge 2$ imply $(g-1)(r-1) \ge 1 \implies r - 1 \le d - g \le (d-g)^2$, and the multiplicities sum to $g^2 + 2g(d-g) + (d-g)^2 = d^2$.)
 
-For $\ket{\Phi_d}$, $\rho_A = \rho_B = \frac{1}{d}I_d$, so $\rho_A\otimes I + I\otimes\rho_B = \frac{2}{d}I_{d^2}$, and $\Diag(\proj{\Phi_d}) = \frac{1}{d}\sum_{j=0}^{d-1}\proj{j,j}$.
-By~\eqref{eq:TZ_entries}, $\bigl(\Zmap_k(\proj{\Phi_d})\bigr)_{a,a;c,c} = \frac{1}{d}\delta_{(k+1)(a-c),0} = \frac{1}{d}\delta_{r\mid (a-c)}$.
-Hence
-\[
-\Zmap_k(\proj{\Phi_d}) = \T_k(\proj{\Phi_d}) = \frac{g}{d}\sum_{j=0}^{r-1}\proj{\Phi_{g,j}}, \quad
-\Zmap_{-1}(\proj{\Phi_d}) = \T_{-1}(\proj{\Phi_d}) = \proj{\Phi_d}.
-\]
+For $\ket{\Phi_d}$, $\rho_A = \rho_B = \frac{1}{d}I_d$, so $\rho_A\otimes I + I\otimes\rho_B = \frac{2}{d}I_{d^2}$, and $\Diag_2(\proj{\Phi_d}) = \frac{1}{d}\sum_{j=0}^{d-1}\proj{j,j}$.
+By~\eqref{eq:TZ_entries}, the $(a,a;c,c)$ entry of $\Zmap_k(\proj{\Phi_d})$ is $\frac{1}{d}\delta_{(k+1)(a-c),0} = \frac{1}{d}\delta_{r\mid (a-c)}$, giving $\Zmap_k(\proj{\Phi_d}) = \frac{g}{d}\sum_{j=0}^{r-1}\proj{\Phi_{g,j}} = \T_k(\proj{\Phi_d})$, while $\Zmap_{-1}(\proj{\Phi_d}) = \T_{-1}(\proj{\Phi_d}) = \proj{\Phi_d}$.
 Because $\ket{\Phi_d} = r^{-1/2}\sum_{j=0}^{r-1}\ket{\Phi_{g,j}} \in \operatorname{span}\{\ket{\Phi_{g,j}}\}$, all terms commute simultaneously on $\proj{\Phi_d}$ at $\nu=0$ (and at $\mu=1$ for all $\nu \in [0,1]$), yielding~\eqref{eq:spec_qd_phid}, \eqref{eq:spec_qcd_phid}, and the $\mu=1$ QCD formula.
 
-(2) \emph{Proof of~\eqref{eq:maj_qd_phig} (QD at $\nu=0$, $\mu \in [0,1)$, $\eta \in (0,1)$).}
-Subtract the common shift $b = (1-\mu)a^2$ from every entry of~\eqref{eq:spec_qd_phig} and~\eqref{eq:spec_qd_phid}, denoting the sorted residual vectors by $\tilde{\lambda}^{(g)}$ and $\tilde{\lambda}^{(d)}$.
-Note that $c = (1-\mu)\eta a > 0$.
-For any $1 \le j \le r$, selecting the $j$ entries $\{u + w + \frac{2}{g}c,\, w^{\times (j-1)}\}$ from~\eqref{eq:spec_qd_phig} lower-bounds the $j$-th prefix sum of $\tilde{\lambda}^{(g)}$:
+(2) Let $M = \proj{\Psi} \in \ME$ be any maximally entangled pure state, so $\rho_A = \rho_B = \frac{1}{d}I_d$.
+Denote Ky Fan partial sums by $\Phi_j(A) := \sum_{i=1}^j \lambda_i^\downarrow(A)$~\cite{KyFan49}.
+
+\emph{Proof of~\eqref{eq:maj_qd_allme} (QD at $\nu=0$, $\mu \in [0,1)$, $\eta \in (0,1)$).}
+By~\eqref{eq:QD_op}, $\E_2^{\mathrm{QD},k}(M)\big|_{\nu=0} = (b + \frac{2}{d}c)I_{d^2} + uM + \mu(1-\eta)\T_k(M)$.
+For $1 \le j \le r$, $\Phi_j(uM) = u$ and $\Phi_j(\mu(1-\eta)\T_k(M)) \le jw$ by Theorem~\ref{thm:wedderburn}(3), while for $j > r$, $\Phi_j(uM + \mu(1-\eta)\T_k(M)) \le u + rw$.
+Adding the scalar shift $(b + \frac{2}{d}c)I_{d^2}$ shows $\spec(\E_2^{\mathrm{QD},k}(M)|_{\nu=0}) \prec \spec(\E_2^{\mathrm{QD},k}(\proj{\Phi_d})|_{\nu=0})$.
+To prove the second (strict) majorization, subtract $b$ from every entry of~\eqref{eq:spec_qd_phig} and~\eqref{eq:spec_qd_phid}, denoting the sorted residual vectors by $\tilde{\lambda}^{(g)}$ and $\tilde{\lambda}^{(d)}$.
+Since $c = (1-\mu)\eta a > 0$, selecting the $j$ entries $\{u + w + \frac{2}{g}c,\, w^{\times (j-1)}\}$ from~\eqref{eq:spec_qd_phig} gives for all $1 \le j \le r$:
 \[
 \sum_{i=1}^j \tilde{\lambda}_i^{(g)} \ge u + jw + \frac{2}{g}c \ge u + jw + \frac{2j}{d}c = \sum_{i=1}^j \tilde{\lambda}_i^{(d)},
 \]
-since $j \le r = d/g$ implies $2j/d \le 2/g$, with \emph{strict} inequality at $j = 1$ because $1 < r$ and $c > 0$.
-Since $\tilde{\lambda}^{(d)}$ is constant ($= \frac{2}{d}c$) on the entire tail $\{r+1,\dots,d^2\}$ and $\sum_{i=1}^{d^2}\tilde{\lambda}_i^{(g)} = \sum_{i=1}^{d^2}\tilde{\lambda}_i^{(d)}$, Lemma~\ref{lem:flat_tail} yields $\sum_{i=1}^j \tilde{\lambda}_i^{(g)} \ge \sum_{i=1}^j \tilde{\lambda}_i^{(d)}$ for all $1 \le j \le d^2$.
+with strict inequality at $j = 1$ because $1 < r$ and $c > 0$.
+Since $\tilde{\lambda}^{(d)}$ is constant ($= \frac{2}{d}c$) on $\{r+1,\dots,d^2\}$ and total sums match, Lemma~\ref{lem:flat_tail} yields~\eqref{eq:maj_qd_allme}.
 
-\emph{Proof of~\eqref{eq:maj_qcd_phig} (QCD at $\nu=0$, $\mu \in [0,1]$, $\eta \in (0,1)$).}
-Again subtract $b = (1-\mu)a^2$ from~\eqref{eq:spec_qcd_phig} and~\eqref{eq:spec_qcd_phid}, and write $v := \mu\eta \ge 0$ so that $\mu\frac{g}{d} = \frac{g}{d}v + w$.
-First, for $1 \le j \le r$, selecting the $j$ entries $\{\frac{e}{g} + \frac{2}{g}c + v + w,\, w^{\times(j-1)}\}$ from~\eqref{eq:spec_qcd_phig} gives
+\emph{Proof of~\eqref{eq:maj_qcd_allme} (QCD at $\nu=0$, $\mu \in [0,1)$, $\eta \in (0,1)$).}
+For any $M = \proj{\Psi} \in \ME$, $\Diag(\rho_A) = \Diag(\rho_B) = \frac{1}{d}I_d$, and each computational-basis diagonal entry satisfies $\lvert \braket{i,j}{\Psi} \rvert^2 \le \sum_{l=0}^{d-1} \lvert \braket{i,l}{\Psi} \rvert^2 = \bra{i}\rho_A\ket{i} = 1/d$, with total trace $1$.
+Hence $\Phi_j(\Diag_2(M)) \le \min(j/d, 1)$, $\Phi_j(\Zmap_k(M)) \le 1$, and $\Phi_j(\T_k(M)) \le \min(j/r, 1)$ by Theorem~\ref{thm:wedderburn}(3).
+Writing $\E_2^{\mathrm{QCD},k}(M)\big|_{\nu=0} - bI_{d^2} = \frac{2}{d}c I_{d^2} + e\Diag_2(M) + v\Zmap_k(M) + \mu(1-\eta)\T_k(M)$, Ky Fan subadditivity gives for all $1 \le j \le d^2$:
 \[
-\sum_{i=1}^j \tilde{\lambda}_i^{(g)} \ge \frac{1}{g}(e + 2c + gv) + jw \ge \frac{j}{d}(e + 2c + gv) + jw = \sum_{i=1}^j \tilde{\lambda}_i^{(d)},
+\Phi_j\bigl(\E_2^{\mathrm{QCD},k}(M)\big|_{\nu=0} - bI_{d^2}\bigr)
+\le U_j := \frac{2jc}{d} + e\min\!\Bigl(\frac{j}{d}, 1\Bigr) + v + w\min(j, r).
 \]
-with strict inequality at $j = 1$ because $1 < r = d/g$ and $e + 2c + gv = (1-\mu)(\eta^2 + 2\eta a) + \mu\eta g > 0$ for all $\mu \in [0,1]$ and $\eta \in (0,1)$.
-Second, at $j = d$: since $g \ge 2$ and $r \ge 2$, we have $(g-1)(r-1) \ge 1 \implies g + r - 1 \le gr = d$.
-Hence the $g + (r-1)$ nonnegative residual eigenvalues $\bigl[\frac{e}{g} + \frac{2}{g}c + v + w\bigr]^{\times 1}$, $\bigl[\frac{e}{g} + \frac{2}{g}c\bigr]^{\times (g-1)}$, and $\bigl[w\bigr]^{\times (r-1)}$ of~\eqref{eq:spec_qcd_phig} all fit inside the top $d$ entries of $\tilde{\lambda}^{(g)}$, giving
+The increments $\tilde{\lambda}_j^{\ME} := U_j - U_{j-1}$ ($U_0 := 0$) are nonincreasing, sum to $\Tr(\E_2^{\mathrm{QCD},k}(M) - bI_{d^2})$, and shift by $+b$ to the vector $\lambda^{\ME}$ in~\eqref{eq:lambda_ME_qcd}, proving $\spec(\E_2^{\mathrm{QCD},k}(M)|_{\nu=0}) \prec \lambda^{\ME}$.
+Comparing $\tilde{\lambda}^{(g)}$ (from~\eqref{eq:spec_qcd_phig} minus $b$) against $\tilde{\lambda}^{\ME}$:
+first, for $1 \le j \le r$, selecting $\{\frac{e+2c}{g} + v + w,\, w^{\times(j-1)}\}$ gives
 \[
-\sum_{i=1}^d \tilde{\lambda}_i^{(g)} \ge g\Bigl(\frac{e}{g} + \frac{2}{g}c\Bigr) + v + rw = e + 2c + v + rw = \sum_{i=1}^d \tilde{\lambda}_i^{(d)}.
+\sum_{i=1}^j \tilde{\lambda}_i^{(g)} \ge \frac{e+2c}{g} + v + jw \ge \frac{j}{d}(e+2c) + v + jw = U_j,
 \]
-Since $\tilde{\lambda}^{(d)}$ is constant on $\{r+1,\dots,d\}$ and constant on $\{d+1,\dots,d^2\}$, the two-block case of Lemma~\ref{lem:flat_tail} completes the proof of~\eqref{eq:maj_qcd_phig}.
-At $\mu = 1$ and $0 \le \nu < \eta \le 1$, $\spec(\E_2^{\mathrm{QCD},k}(\proj{\Phi_g}))$ and $\spec(\E_2^{\mathrm{QCD},k}(\proj{\Phi_d}))$ share the same $r$-entry form $\bigl(\alpha + (1-\alpha)\frac{g}{d},\, \bigl[(1-\alpha)\frac{g}{d}\bigr]^{\times (r-1)}, 0^{\times (d^2-r)}\bigr)$ with $\alpha = \eta$ versus $\alpha = \nu < \eta$; for $1 \le j \le r$, the $j$-th prefix sum $\alpha + j(1-\alpha)\frac{g}{d} = \frac{jg}{d} + \alpha(1 - \frac{jg}{d})$ is strictly increasing in $\alpha$ for $j < r$, proving strict majorization.
+with strict inequality at $j = 1$ because $1 < r$ and $e + 2c = (1-\mu)(\eta^2 + 2\eta a) > 0$ for $\mu \in [0,1)$ and $\eta \in (0,1)$.
+Second, at $j = d$: since $g, r \ge 2$ imply $g + r - 1 \le gr = d$, the $g + r - 1$ nonnegative entries $\bigl[\frac{e+2c}{g} + v + w\bigr]^{\times 1}$, $\bigl[\frac{e+2c}{g}\bigr]^{\times(g-1)}$, and $\bigl[w\bigr]^{\times(r-1)}$ of~\eqref{eq:spec_qcd_phig} all fit inside the top $d$ entries of $\tilde{\lambda}^{(g)}$, giving
+\[
+\sum_{i=1}^d \tilde{\lambda}_i^{(g)} \ge e + 2c + v + rw = U_d.
+\]
+Since $\tilde{\lambda}^{\ME}$ is constant on $\{r+1,\dots,d\}$ and on $\{d+1,\dots,d^2\}$, the two-block case of Lemma~\ref{lem:flat_tail} proves~\eqref{eq:maj_qcd_allme}.
 
-(3) At $\mu = 1$ (both QD and QCD, any $\nu \in [0,1]$), $\spec(\E_2^{(k)}(\proj{0,0}))$ has $d$ nonzero entries $\bigl(\eta + \frac{1-\eta}{d},\, [\frac{1-\eta}{d}]^{\times(d-1)}\bigr)$ while $\spec(\E_2^{(k)}(\proj{\Phi_g}))$ has $r = d/g$ nonzero entries $\bigl(\eta + \frac{g(1-\eta)}{d},\, [\frac{g(1-\eta)}{d}]^{\times(r-1)}\bigr)$.
-For $1 \le j \le r$, the prefix sum difference is $j(g-1)\frac{1-\eta}{d} > 0$, and for $r \le j \le d^2$ the prefix sum of $\ket{\Phi_g}$ equals $1$, proving~\eqref{eq:maj_mu1_prod}.
+For KDC's canonical state $\ket{\Phi_d}$ at $\mu = 1$ and $0 \le \nu < \eta \le 1$, $\spec(\E_2^{\mathrm{QCD},k}(\proj{\Phi_g}))$ and $\spec(\E_2^{\mathrm{QCD},k}(\proj{\Phi_d}))$ share the $r$-entry form $\bigl(\alpha + (1-\alpha)\frac{g}{d},\, [(1-\alpha)\frac{g}{d}]^{\times(r-1)}, 0^{\times(d^2-r)}\bigr)$ with $\alpha = \eta > \nu$, whose $j$-th prefix sum $\frac{jg}{d} + \alpha(1 - \frac{jg}{d})$ is strictly increasing in $\alpha$ for $1 \le j < r$, proving strict majorization.
+For the reflection state $\ket{\Psi_k} = d^{-1/2}\sum_{b=0}^{d-1}\ket{-kb, b}$ when $\gcd(k,d) = 1$, $b \mapsto -kb \bmod d$ is a bijection so $\ket{\Psi_k} \in \ME$; moreover $(-kb) + kb = 0$ gives $(Z^n \otimes Z^{kn})\ket{\Psi_k} = \ket{\Psi_k}$, and $(X^m \otimes X^m)\ket{\Psi_k} = d^{-1/2}\sum_{b'}\ket{(k+1)m - kb', b'}$ has $r$ orthonormal translates for $m = 0,\dots,r-1$, so $\Zmap_k(\proj{\Psi_k}) = \proj{\Psi_k}$ and $\T_k(\proj{\Psi_k}) = \frac{g}{d}\sum_{m=0}^{r-1}\proj{\Psi_{k,m}}$, matching $\spec(\E_2^{(k)}(\proj{\Phi_g}))$ at $(\mu,\nu) = (1,0)$.
+
+(3) \emph{Universal separable majorization at $\mu = 1$~\eqref{eq:maj_mu1_allsep}.}
+Let $P = P_A \otimes P_B$ be any pure product projector.
+Since $0 \preceq P \preceq P_A \otimes I_d$ and $\T_s$ is completely positive,
+\[
+0 \preceq \T_s(P) \preceq \T_s(P_A \otimes I_d) = \frac{1}{d^2}\sum_{m,n=0}^{d-1} (U_{m,n} P_A U_{m,n}^\dagger) \otimes I_d = \frac{1}{d} I_{d^2}
+\]
+for every $s \in \Z_d$.
+Hence $\Phi_j(\T_s(P)) \le \min(j/d, 1)$ for all $1 \le j \le d^2$.
+Since $\Phi_j(P) = 1$ and $\Phi_j(\Zmap_s(P)) \le 1$, Ky Fan subadditivity on~\eqref{eq:QD_op} and~\eqref{eq:QCD_op} at $\mu = 1$ gives $\Phi_j(\E_2^{(k)}(P)|_{\mu=1}) \le \eta + j\frac{1-\eta}{d}$ for $1 \le j \le d$ and $\le 1$ for $j \ge d$, which coincides identically with $\spec(\E_2^{(k)}(\proj{0,0})|_{\mu=1}) = \bigl(\eta + \frac{1-\eta}{d},\, [\frac{1-\eta}{d}]^{\times(d-1)},\, 0^{\times(d^2-d)}\bigr)$.
+By convexity of Ky Fan partial sums $\Phi_j$, this holds for every $\rho_{\mathrm{sep}} \in \SEP$.
+Comparing with $\spec(\E_2^{(k)}(\proj{\Phi_g})|_{\mu=1}) = \bigl(\eta + \frac{g(1-\eta)}{d},\, [\frac{g(1-\eta)}{d}]^{\times(r-1)},\, 0^{\times(d^2-r)}\bigr)$, the $j$-th prefix sum difference for $1 \le j \le r$ is $j(g-1)\frac{1-\eta}{d} > 0$, proving~\eqref{eq:maj_mu1_allsep}.
+
+\emph{Concavity lower bound~\eqref{eq:sep_concavity_lb}.}
+For any $\rho_{\mathrm{sep}} \in \SEP$, writing $\E_2^{(k)}(\rho_{\mathrm{sep}}) = (1-\mu)(\E_1 \otimes \E_1)(\rho_{\mathrm{sep}}) + \mu\,\E_2^{(k)}(\rho_{\mathrm{sep}})|_{\mu=1}$ and applying concavity of $S$, the $\mu = 0$ global majorization by $\ket{0,0}$ (Theorem~\ref{thm:odd_coprime}, which yields $S((\E_1 \otimes \E_1)(\rho_{\mathrm{sep}})) \ge 2 S_{\mathrm{single}}(d,\eta)$), and~\eqref{eq:maj_mu1_allsep} (which yields $S(\E_2^{(k)}(\rho_{\mathrm{sep}})|_{\mu=1}) \ge S_{\mathrm{single}}(d,\eta)$) gives~\eqref{eq:sep_concavity_lb}.
+
+\emph{Exact global separable minimum for QD with $\gcd(k, d) = 1$~\eqref{eq:sep_qd_exact}.}
+By concavity of $S$ and continuity at $\mu = 1$ or $\eta = 1$, assume $\rho_{\mathrm{sep}} = P = P_A \otimes P_B$ is pure and $\mu, \eta \in [0, 1)$, so $b = (1-\mu)a^2 > 0$.
+Write $\E_2^{\mathrm{QD},k}(P) = M + t R$, where $M := bI_{d^2} + c(P_A \otimes I + I \otimes P_B) + uP \succ 0$, $t := \mu a \ge 0$, and $R := d\bigl((1-\nu)\T_k(P) + \nu\T_{-1}(P)\bigr)$.
+From $0 \preceq \T_s(P) \preceq \frac{1}{d}I_{d^2}$ we have $0 \preceq R \preceq I_{d^2}$ and $\Tr(R) = d$.
+Moreover, $\Tr_B(\T_s(P)) = \frac{1}{d}I_d$ for all $s$, and because $\gcd(k,d) = \gcd(-1,d) = 1$, the map $n \mapsto sn \bmod d$ is a bijection on $\Z_d$, giving $\Tr_A(\T_s(P)) = \frac{1}{d^2}\sum_{m,n} U_{m,sn} P_B U_{m,sn}^\dagger = \frac{1}{d}I_d$; hence $\Tr_A(R) = \Tr_B(R) = I_d$, so $\Tr(R(P_A \otimes I)) = \Tr(R(I \otimes P_B)) = 1$.
+Set $f(x) := -x \log_2 x$ and $h(s) := S(M + sR) = -\frac{1}{\ln 2}\Tr((M+sR)\ln(M+sR))$ for $s \in [0,t]$.
+Since $0 \prec M + sR \preceq M + sI_{d^2}$, L\"owner operator monotonicity of $\ln$ gives $\ln(M + sR) \preceq \ln(M + sI_{d^2})$, and because $R \succeq 0$,
+\[
+h'(s) = -\frac{1}{\ln 2}\Tr\bigl(R(\ln(M+sR)+I)\bigr)
+\ge -\frac{1}{\ln 2}\Tr\bigl(R(\ln(M+sI)+I)\bigr)
+= \frac{d}{ds}\Tr\bigl(R\, f(M+sI)\bigr).
+\]
+Integrating from $0$ to $t$ yields $S(M + tR) \ge S(M) + \Tr\bigl(R(f(M+tI) - f(M))\bigr)$.
+Decomposing $M$ into its three orthogonal spectral projections $E_2 = P$ (eigenvalue $m_2 = b + 2c + u$), $E_1 = P_A \otimes I + I \otimes P_B - 2P$ (eigenvalue $m_1 = b + c$), and $E_0 = I - P_A \otimes I - I \otimes P_B + P$ (eigenvalue $m_0 = b$), and setting $x := \Tr(RP) \in [0,1]$, we have $\Tr(R E_2) = x$, $\Tr(R E_1) = 2 - 2x$, and $\Tr(R E_0) = d - 2 + x$.
+Putting $\Delta_i := f(m_i + t) - f(m_i)$, we get $\Tr(R(f(M+tI)-f(M))) = (2\Delta_1 + (d-2)\Delta_0) + x(\Delta_2 - 2\Delta_1 + \Delta_0)$, where
+\[
+\Delta_2 - 2\Delta_1 + \Delta_0 = -\frac{1}{\ln 2}\int_0^t \ln\frac{(m_0+s)(m_2+s)}{(m_1+s)^2}\,ds \le 0
+\]
+because $(m_0 + s)(m_2 + s) - (m_1 + s)^2 = u(b + s) - c^2 = \mu(1-\mu)\eta a^2 + us \ge 0$ for all $s \in [0,t]$.
+Thus the lower bound is minimized at $x = 1$, where it equals $S(M) + \Delta_2 + (d-1)\Delta_0 = S(\E_2^{\mathrm{QD},k}(\proj{0,0}))$, proving~\eqref{eq:sep_qd_exact}.
+
+\emph{Asymptotic gain~\eqref{eq:asym_gain}.}
+By~\eqref{eq:maj_mu1_allsep}, $\max_{\rho_{\mathrm{sep}} \in \SEP} I(\E_2^{(k)}(\rho_{\mathrm{sep}}))_{\mu=1} = I(\E_2^{(k)}(\proj{0,0}))_{\mu=1}$.
 Writing $x_1 := (1-\eta)/d$ and $x_g := g x_1$, Taylor-expanding $-(\eta + x)\log_2(\eta+x) = -\eta\log_2\eta - x(\log_2\eta + \frac{1}{\ln 2}) + O(x^2)$ and subtracting $S(\ket{0,0}) - S(\ket{\Phi_g})$ yields
 \begin{align*}
 \Delta I_{\mu=1}(d,g,\eta)
-&= (1-\eta)\log_2\!\frac{g x_1}{x_1} + x_1\Bigl(\log_2\frac{x_1}{\eta} - \frac{1}{\ln 2}\Bigr) \\
-&\quad - g x_1\Bigl(\log_2\frac{g x_1}{\eta} - \frac{1}{\ln 2}\Bigr) + O\!\Bigl(\frac{1}{d^2}\Bigr) \\
+&= -(1-\eta)\log_2 x_1 + (1-\eta)\log_2(g x_1) \\
+&\quad + x_1\Bigl(\log_2\frac{x_1}{\eta} - \frac{1}{\ln 2}\Bigr) - g x_1\Bigl(\log_2\frac{g x_1}{\eta} - \frac{1}{\ln 2}\Bigr) + O\!\Bigl(\frac{1}{d^2}\Bigr) \\
 &= (1-\eta)\log_2 g + \frac{(g-1)(1-\eta)}{d}\log_2 d + O\!\Bigl(\frac{1}{d}\Bigr),
 \end{align*}
 proving~\eqref{eq:asym_gain}.
 
-(4) Because $F$ is strictly Schur-concave, any strict majorization $x \prec_{\mathrm{strict}} y$ implies $F(y) < F(x)$~\cite{MOA11}.
-For QCD, parts (2) and (3) give $F(\ket{\Phi_g}) < \min\{F(\ket{0,0}), F(\ket{\Phi_d})\}$ directly at $\mu = 1$ and all $\nu \in [0,\eta)$, and by continuity of the output spectra and $F$ on a non-empty open neighborhood in $(0,1] \times [0,\eta)$.
-For QD, part (3) gives $F(\ket{\Phi_g}) < F(\ket{0,0})$ strictly at $\mu = 1$, so by continuity in $\mu$ there exists $\mu_0 < 1$ such that $F(\ket{\Phi_g}) < F(\ket{0,0})$ for all $\mu \in (\mu_0, 1]$; simultaneously, part (2) gives $F(\ket{\Phi_g}) < F(\ket{\Phi_d})$ at $\nu=0$ for all $\mu \in [0,1)$, and continuity in $\nu$ extends the strict inequality to $[0, \nu_0(\mu))$.
-Finally, for $\lambda_{\max}$ in QD at $\nu=0$, comparing the top eigenvalues in~\eqref{eq:spec_prod}, \eqref{eq:spec_qd_phig}, and~\eqref{eq:spec_qd_phid} gives $\lambda_{\max}(\ket{\Phi_g}) - \lambda_{\max}(\ket{\Phi_d}) = (1-\mu)\eta a\bigl(\frac{2}{g} - \frac{2}{d}\bigr) > 0$ for all $\mu \in [0,1)$, and
+(4) Fix any continuous strictly Schur-concave functional $F$.
+Because $\SEP$ and $\ME$ are compact and $(\mu,\nu,\rho) \mapsto F(\E_2^{(k)}(\rho))$ is jointly continuous, both $f_{\SEP}(\mu,\nu) := \min_{\rho \in \SEP} F(\E_2^{(k)}(\rho))$ and $f_{\ME}(\mu,\nu) := \min_{M \in \ME} F(\E_2^{(k)}(M))$ are continuous on $[0,1]^2$.
+By~\eqref{eq:maj_mu1_allsep} and strict Schur-concavity of $F$~\cite{MOA11}, at $\mu = 1$ we have $F(\E_2^{(k)}(\proj{\Phi_g})) < f_{\SEP}(1, 0)$ (independent of $\nu$).
+By continuity of $f_{\SEP}$ and $F(\E_2^{(k)}(\proj{\Phi_g}))$, there exists $\mu_0 = \mu_0(d,g,\eta,F) < 1$ such that $F(\E_2^{(k)}(\proj{\Phi_g})) < f_{\SEP}(\mu, 0)$ for all $\mu \in (\mu_0, 1]$.
+Simultaneously, for every $\mu \in (\mu_0, 1)$, strict majorization~\eqref{eq:maj_qd_allme} (QD) and~\eqref{eq:maj_qcd_allme} (QCD) together with compactness of $\ME$ give $F(\E_2^{(k)}(\proj{\Phi_g})) < f_{\ME}(\mu, 0)$.
+By continuity in $\nu$, for each $\mu \in (\mu_0, 1)$ there exists $\nu_0(\mu) > 0$ such that~\eqref{eq:strict_refutation} holds on $(\mu_0, 1) \times [0, \nu_0(\mu))$.
+Finally, for $\lambda_{\max}$ in QD at $\nu=0$, \eqref{eq:maj_qd_allme} gives $\max_{M \in \ME}\lambda_{\max}(\E_2^{\mathrm{QD},k}(M)|_{\nu=0}) = \lambda_{\max}(\E_2^{\mathrm{QD},k}(\proj{\Phi_d})|_{\nu=0})$, and comparing~\eqref{eq:spec_prod}, \eqref{eq:spec_qd_phig}, and~\eqref{eq:spec_qd_phid} yields $\lambda_{\max}(\ket{\Phi_g}) - \lambda_{\max}(\ket{\Phi_d}) = (1-\mu)\eta a\bigl(\frac{2}{g} - \frac{2}{d}\bigr) > 0$ for all $\mu \in [0,1)$, and
 \begin{align*}
 \lambda_{\max}(\ket{\Phi_g}) - \lambda_{\max}(\ket{0,0})
 &= a\Bigl[\mu(g-1) - (1-\mu)\eta\Bigl(2 - \frac{2}{g}\Bigr)\Bigr] \\
@@ -510,52 +604,64 @@ We now move from refutation to \emph{global} optimality over all bipartite densi
 For every $d \ge 2$, $k \in \Z_d$ (with $g = \gcd(k+1, d)$ and $r = d/g$), $\nu \in [0,1]$, $\eta \in [0,1]$, and every bipartite state $\rho \in \Dset(\C^d \otimes \C^d)$,
 \begin{equation}
 \label{eq:thm3_maj}
-\begin{aligned}
-\spec\bigl(\E_2^{\mathrm{QD},k}(\rho)\big|_{\mu=1}\bigr) &\prec
-\Bigl(\eta + (1-\eta)\nu + (1-\eta)(1-\nu)\tfrac{g}{d}, \\
-&\qquad \bigl[(1-\eta)(1-\nu)\tfrac{g}{d}\bigr]^{\times (r-1)},\; 0^{\times (d^2 - r)}\Bigr).
-\end{aligned}
+\begin{split}
+\spec\bigl(\E_2^{\mathrm{QD},k}(\rho)\big|_{\mu=1}\bigr) \prec
+\Bigl(&\eta + (1-\eta)\nu + (1-\eta)(1-\nu)\frac{g}{d}, \\
+&\underbrace{(1-\eta)(1-\nu)\frac{g}{d},\dots,(1-\eta)(1-\nu)\frac{g}{d}}_{r-1},\; \underbrace{0,\dots,0}_{d^2 - r}\Bigr).
+\end{split}
 \end{equation}
 Equality in~\eqref{eq:thm3_maj} is attained by the maximally entangled state $\ket{\Phi_d}$ for every $\nu \in [0,1]$, yielding the exact two-use Holevo capacity $C_2(\E_2^{\mathrm{QD},k}|_{\mu=1}) = 2\log_2 d - S(\lambda^*)$ and exact minimum output R\'enyi-$\alpha$ entropy $S_\alpha(\lambda^*)$ for every $\alpha \in (0,\infty]$, where $\lambda^*$ is the right-hand vector of~\eqref{eq:thm3_maj}.
-Moreover, for $\nu > 0$ and $\eta < 1$, equality in~\eqref{eq:thm3_maj} is attained if and only if $\rho$ is a generalized Bell state $\proj{\Omega_{a,b}}$, whereas at $\nu = 0$ equality is also attained by $\ket{\Phi_g}$ (including product states $\ket{0,0}$ when $g=1$).
+Moreover, for $\nu > 0$ and $\eta \in [0,1)$, equality in~\eqref{eq:thm3_maj} over all $\rho \in \Dset(\C^d \otimes \C^d)$ (pure or mixed) is attained if and only if $\rho$ is a pure generalized Bell state $\proj{\Omega_{a,b}}$, whereas at $\nu = 0$ equality is also attained by $\ket{\Phi_g}$ (including product states $\ket{0,0}$ when $g=1$).
 \end{theorem}
 
 \begin{proof}
-Because Ky Fan partial sums $\Phi_j(A) := \sum_{i=1}^j \lambda_i^\downarrow(A)$ are convex on Hermitian operators, it suffices to prove~\eqref{eq:thm3_maj} for pure states $\rho = \proj{\psi}$.
-From~\eqref{eq:QD_op} at $\mu = 1$,
+From~\eqref{eq:QD_op} at $\mu = 1$, for any $\rho \in \Dset(\C^d \otimes \C^d)$,
 \[
-\E_2^{\mathrm{QD},k}(\proj{\psi})\big|_{\mu=1} = \eta\proj{\psi} + (1-\eta)\nu\,\T_{-1}(\proj{\psi}) + (1-\eta)(1-\nu)\,\T_k(\proj{\psi}).
+\E_2^{\mathrm{QD},k}(\rho)\big|_{\mu=1} = \eta\,\rho + (1-\eta)\nu\,\T_{-1}(\rho) + (1-\eta)(1-\nu)\,\T_k(\rho).
 \]
 All three summands are positive semidefinite because $\eta, \nu \in [0,1]$.
-For every $1 \le j \le r$: (i) $\Phi_j(\eta\proj{\psi}) = \eta$; (ii) $\Phi_j((1-\eta)\nu\,\T_{-1}(\proj{\psi})) \le (1-\eta)\nu\Tr(\T_{-1}(\proj{\psi})) = (1-\eta)\nu$; and (iii) by Theorem~\ref{thm:wedderburn}(3), $\Phi_j((1-\eta)(1-\nu)\T_k(\proj{\psi})) \le j(1-\eta)(1-\nu)\frac{g}{d}$.
+For every $1 \le j \le r$: (i) $\Phi_j(\eta\rho) \le \eta\Tr(\rho) = \eta$; (ii) $\Phi_j((1-\eta)\nu\,\T_{-1}(\rho)) \le (1-\eta)\nu\,\Phi_j(\T_{-1}(\rho)) \le (1-\eta)\nu$; and (iii) by Theorem~\ref{thm:wedderburn}(3), $\Phi_j((1-\eta)(1-\nu)\T_k(\rho)) \le j(1-\eta)(1-\nu)\frac{g}{d}$.
 By Ky Fan's subadditivity theorem~\cite{KyFan49},
 \[
-\Phi_j\bigl(\E_2^{\mathrm{QD},k}(\proj{\psi})\big|_{\mu=1}\bigr) \le \eta + (1-\eta)\nu + j(1-\eta)(1-\nu)\frac{g}{d} = \Phi_j(\lambda^*), \qquad 1 \le j \le r,
+\Phi_j\bigl(\E_2^{\mathrm{QD},k}(\rho)\big|_{\mu=1}\bigr) \le \eta + (1-\eta)\nu + j(1-\eta)(1-\nu)\frac{g}{d} = \Phi_j(\lambda^*), \qquad 1 \le j \le r,
 \]
 while for $j \ge r$, $\Phi_j \le 1 = \Phi_j(\lambda^*)$.
 This proves~\eqref{eq:thm3_maj}.
 For $\ket{\Phi_d}$, $\T_{-1}(\proj{\Phi_d}) = \proj{\Phi_d}$ and $\T_k(\proj{\Phi_d}) = \frac{g}{d}\sum_{l=0}^{r-1}\proj{\Phi_{g,l}}$ with $\ket{\Phi_d} \in \operatorname{span}\{\ket{\Phi_{g,l}}\}$, so $\spec(\E_2^{\mathrm{QD},k}(\proj{\Phi_d})\big|_{\mu=1}) = \lambda^*$.
-When $\nu > 0$ and $\eta < 1$, achieving $\Phi_1 = \lambda_1^*$ requires simultaneously $\bra{\psi}\T_{-1}(\proj{\psi})\ket{\psi} = 1$, which holds if and only if $\T_{-1}(\proj{\psi}) = \proj{\psi}$, i.e., $\ket{\psi}$ is a generalized Bell state $\ket{\Omega_{a,b}}$; every generalized Bell state also attains $\lambda^*$ by Weyl covariance.
+
+For the equality characterization when $\nu > 0$ and $\eta \in [0,1)$, note that for any $\rho \in \Dset(\C^d \otimes \C^d)$ attaining~\eqref{eq:thm3_maj}, the $j=1$ Ky Fan inequality above must be tight:
+\[
+\lambda_1^* = \Phi_1\bigl(\E_2^{\mathrm{QD},k}(\rho)\big|_{\mu=1}\bigr)
+\le \eta\,\lambda_{\max}(\rho) + (1-\eta)\nu\,\lambda_{\max}(\T_{-1}(\rho)) + (1-\eta)(1-\nu)\frac{g}{d}
+\le \lambda_1^*.
+\]
+Because $(1-\eta)\nu > 0$, this forces $\lambda_{\max}(\T_{-1}(\rho)) = 1$.
+Since $\T_{-1}$ is complete dephasing in the generalized Bell basis $\{\ket{\Omega_{a,b}}\}_{a,b \in \Z_d}$ (Theorem~\ref{thm:wedderburn} with $k = -1$), we have $\T_{-1}(\rho) = \sum_{a,b} p_{a,b}\proj{\Omega_{a,b}}$ with $p_{a,b} := \bra{\Omega_{a,b}}\rho\ket{\Omega_{a,b}}$; hence $\lambda_{\max}(\T_{-1}(\rho)) = 1$ implies $p_{a,b} = 1$ for some $(a,b) \in \Z_d^2$.
+Since $\rho \succeq 0$ and $\Tr(\rho) = 1$, this forces $\rho = \proj{\Omega_{a,b}}$ (necessarily pure).
+Conversely, every generalized Bell state $\proj{\Omega_{a,b}}$ attains $\lambda^*$ by Weyl covariance.
 At $\nu = 0$, Theorem~\ref{thm:wedderburn}(4) shows $\ket{\Phi_g}$ also attains $\lambda^*$.
 \end{proof}
 
-Next we analyze full-correlation ($\mu=1$) QCD channels, which exhibit an exact four-projection orthogonal geometry and a sharp phase boundary $\nu = \lvert \eta \rvert$ between $\ket{\Phi_g}$ and $\ket{\Phi_d}$.
+Next we analyze full-correlation ($\mu=1$) QCD channels on the \emph{entire} operator space $\Bcal(\C^d \otimes \C^d)$ via a commuting three-projection Hilbert-Schmidt factorization, avoiding any assumption of difference-sector decoupling (indeed, $\Zmap_k$ preserves off-diagonal coherences such as $\ketbra{0,0}{1,3}$ in $d=4, k=1$).
 
 \begin{theorem}[Exact global min-entropy, R\'enyi-$2$ entropy, $\nu = \lvert \eta \rvert$ phase boundary, and $\nu \in \{0,1\}$ capacities of full-correlation QCD channels]
 \label{thm:mu1_qcd}
 Let $d \ge 2$, $k \in \Z_d$, $g = \gcd(k+1, d)$, and $r = d/g$.
 Set $\alpha := \max(\lvert \eta \rvert, \nu)$ for $\eta \in \bigl[-\frac{1}{d-1}, 1\bigr]$ and $\nu \in [0,1]$.
 \begin{enumerate}
-\item \textbf{Difference-sector decoupling and commuting four-projection expansion.}
-The channel $\E_2^{\mathrm{QCD},k}\big|_{\mu=1}$ is block-diagonal with respect to the $d$ mutually orthogonal, unitarily equivalent $d$-dimensional difference sectors $\Hcal_\Delta := \operatorname{span}\{\ket{a, a+\Delta} : a \in \Z_d\}$ ($\Delta \in \Z_d$).
-Inside $\Hcal_0 \cong \C^d$, the maps $\Zmap_k$ and $\T_{-1}$ are commuting self-adjoint orthogonal projections in Hilbert-Schmidt space satisfying $\Zmap_k \circ \T_{-1} = \T_{-1} \circ \Zmap_k = \T_k$, and $\Zmap_{-1} = \id$.
-Defining the four mutually orthogonal projections $P_0 := \T_k$, $P_E := \Zmap_k - \T_k$, $P_F := \T_{-1} - \T_k$, and $P_\perp := \id - \Zmap_k - \T_{-1} + \T_k$, we have the exact spectral expansion
+\item \textbf{Full-space commuting three-projection factorization.}
+Define the three linear maps on $\Bcal(\C^d \otimes \C^d)$:
+\[
+A(X) := \frac{1}{d}\sum_{m=0}^{d-1} (X^m \otimes X^m)\, X\, (X^{-m} \otimes X^{-m}), \qquad B := \Zmap_k, \qquad C := \Zmap_{-1}.
+\]
+Then $A, B, C$ are pairwise commuting self-adjoint orthogonal projections in Hilbert-Schmidt space $(\Bcal(\C^d \otimes \C^d), \langle X, Y \rangle = \Tr(X^\dagger Y))$ satisfying $AB = \T_k$ and $AC = \T_{-1}$, and the full-correlation QCD channel factors identically on the entire space $\Bcal(\C^d \otimes \C^d)$ as
 \begin{equation}
-\label{eq:qcd_4proj}
-\E_2^{\mathrm{QCD},k}(X)\big|_{\mu=1,\,\Hcal_0} = P_0(X) + \eta P_E(X) + \nu P_F(X) + \eta\nu P_\perp(X) \qquad \forall X \in \Bcal(\Hcal_0).
+\label{eq:qcd_3proj}
+\E_2^{\mathrm{QCD},k}\big|_{\mu=1} = \bigl(\eta\,\id + (1-\eta)A\bigr)\bigl((1-\nu)B + \nu C\bigr).
 \end{equation}
+On the eight joint eigenspaces $V_{a,b,c}$ ($(a,b,c) \in \{0,1\}^3$) of $(A,B,C)$, the channel acts by scalar multiplication by $\gamma_{a,b,c} := (\eta + (1-\eta)a)((1-\nu)b + \nu c)$.
 
-\item \textbf{Exact global min-entropy $S_\infty$ and R\'enyi-$2$ entropy $S_2$ (sharp $\nu = \lvert \eta \rvert$ boundary).}
+\item \textbf{Exact global R\'enyi-$2$ entropy $S_2$, min-entropy $S_\infty$, and sharp $\nu = \lvert \eta \rvert$ boundary.}
 For every $\rho \in \Dset(\C^d \otimes \C^d)$, every $\eta \in \bigl[-\frac{1}{d-1}, 1\bigr]$, and every $\nu \in [0,1]$:
 \begin{align}
 \label{eq:qcd_lmax}
@@ -563,55 +669,78 @@ For every $\rho \in \Dset(\C^d \otimes \C^d)$, every $\eta \in \bigl[-\frac{1}{d
 \label{eq:qcd_purity}
 \Tr\bigl(\E_2^{\mathrm{QCD},k}(\rho)^2\big|_{\mu=1}\bigr) &\le \frac{g}{d} + \alpha^2\Bigl(1 - \frac{g}{d}\Bigr).
 \end{align}
-Equality in~\eqref{eq:qcd_purity} holds across the entire physical domain $\eta \in \bigl[-\frac{1}{d-1}, 1\bigr]$, $\nu \in [0,1]$: it is attained by $\ket{\Phi_g}$ whenever $\lvert \eta \rvert \ge \nu$ and by $\ket{\Phi_d}$ whenever $\nu \ge \lvert \eta \rvert$, establishing the exact R\'enyi-$2$ minimum output entropy $S_2 = -\log_2\bigl(\frac{g}{d} + \alpha^2(1 - \frac{g}{d})\bigr)$ and the sharp phase boundary $\nu = \lvert \eta \rvert$.
-Equality in~\eqref{eq:qcd_lmax} holds for every $\eta \in [0,1]$ and $\nu \in [0,1]$ (attained by $\ket{\Phi_g}$ for $\eta \ge \nu$ and by $\ket{\Phi_d}$ for $\nu \ge \eta$), and also for negative $\eta \in \bigl[-\frac{1}{d-1}, 0\bigr)$ whenever $\nu \ge \lvert \eta \rvert$ (attained by $\ket{\Phi_d}$) or $r = 2$ (attained by $\ket{\Phi_g}$), whereas for $\eta < 0$, $\nu < \lvert \eta \rvert$, and $r \ge 3$ the top eigenvalue of $\ket{\Phi_g}$ is $(1-\eta)\frac{g}{d} < \alpha + (1-\alpha)\frac{g}{d}$.
+Equality in~\eqref{eq:qcd_purity} holds across the entire physical domain $\eta \in \bigl[-\frac{1}{d-1}, 1\bigr]$, $\nu \in [0,1]$: it is attained by $\ket{\Phi_g}$ whenever $\lvert \eta \rvert \ge \nu$ and by $\ket{\Phi_d}$ whenever $\nu \ge \lvert \eta \rvert$, establishing the exact global R\'enyi-$2$ minimum output entropy $S_2 = -\log_2\bigl(\frac{g}{d} + \alpha^2(1 - \frac{g}{d})\bigr)$ (with sharp distinct-state phase boundary $\nu = \lvert \eta \rvert$ whenever $r \ge 2$, while at $r = 1$ one has $\ket{\Phi_g} = \ket{\Phi_d}$ and pure output).
+Equality in~\eqref{eq:qcd_lmax} holds:
+\begin{itemize}
+\item for every $\eta \in [0,1]$ and $\nu \in [0,1]$, attained by $\ket{\Phi_g}$ for $\eta \ge \nu$ and by $\ket{\Phi_d}$ for $\nu \ge \eta$;
+\item for negative $\eta \in \bigl[-\frac{1}{d-1}, 0\bigr)$, attained by $\ket{\Phi_d}$ whenever $\nu \ge \lvert \eta \rvert$, and attained by $\ket{\Phi_g}$ whenever $r = 2$ and $\nu \le \lvert \eta \rvert$; whereas for $r \ge 3$ and $\nu < \lvert \eta \rvert$, the top eigenvalue of $\ket{\Phi_g}$ is $(1 + \lvert \eta \rvert)\frac{g}{d} < \alpha + (1-\alpha)\frac{g}{d}$ and crosses that of $\ket{\Phi_d}$ at $\nu = \lvert \eta \rvert / (r - 1)$.
+\end{itemize}
 
 \item \textbf{Exact global two-use Holevo capacity and all-R\'enyi Schur majorization at $\nu = 0$ and $\nu = 1$.}
 For every $\eta \in [0,1]$ and every $\rho \in \Dset(\C^d \otimes \C^d)$:
 \begin{itemize}
 \item At $\nu = 0$: $\spec(\E_2^{\mathrm{QCD},k}(\rho)\big|_{\mu=1,\nu=0}) \prec \spec(\E_2^{\mathrm{QCD},k}(\proj{\Phi_g})\big|_{\mu=1,\nu=0}) = \bigl(\eta + (1-\eta)\frac{g}{d},\, [(1-\eta)\frac{g}{d}]^{\times(r-1)},\, 0^{\times(d^2-r)}\bigr)$.
 In particular, in every even dimension $d = 2m \ge 4$ of the Karpov-Daems-Cerf QCD channel ($k=1, g=2$), the strictly partially entangled rank-$2$ state $\ket{\Phi_2}$ is a \emph{global} capacity-achieving input state over all $\rho \in \Dset(\C^d \otimes \C^d)$, whereas in every odd dimension $d \ge 3$ ($k=1, g=1$), product states $\ket{0,0}$ are globally optimal.
-\item At $\nu = 1$: $\E_2^{\mathrm{QCD},k}(\proj{\Phi_d})\big|_{\mu=1,\nu=1} = \proj{\Phi_d}$, attaining $S = 0$ and the maximum possible capacity $C_2 = 2\log_2 d$ bits.
+\item At $\nu = 1$: $\E_2^{\mathrm{QCD},k}(\proj{\Phi_d})\big|_{\mu=1,\nu=1} = \proj{\Phi_d}$, attaining $S = 0$ and the maximum possible two-use Holevo capacity $C_2 = 2\log_2 d$ bits.
 \end{itemize}
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(1) Every operator $U_{m,n} \otimes U_{m,sn}$ maps $\ket{a, a+\Delta} \mapsto \omega^{n(a + s(a+\Delta))}\ket{a+m, a+m+\Delta}$, preserving $\Delta$ for every $m,n,s$.
-Hence all four maps $\Zmap_k, \Zmap_{-1}, \T_k, \T_{-1}$ annihilate coherences between distinct sectors $\Hcal_\Delta$ and act identically on each $\Hcal_\Delta$ (intertwined by $I \otimes X^\Delta$).
-Identifying $\Hcal_0 \cong \C^d$ via $\ket{j,j} \leftrightarrow \ket{j}$, we have: $\Zmap_{-1}(X) = X$; $\Zmap_k(X) = \frac{1}{d}\sum_n Z^{(k+1)n} X Z^{-(k+1)n}$; and $\T_{-1}(X) = \frac{1}{d}\sum_m X^m X X^{-m}$.
-Since $X^m$ and $Z^{(k+1)n}$ commute up to a scalar phase $\omega^{-(k+1)nm}$, conjugation by $X^m$ and conjugation by $Z^{(k+1)n}$ commute, so $\Zmap_k \circ \T_{-1} = \T_{-1} \circ \Zmap_k = \T_k$.
-Because $\Zmap_k$ and $\T_{-1}$ are self-adjoint idempotent projections on $\Bcal(\Hcal_0)$ with the Hilbert-Schmidt inner product $\langle A, B \rangle = \Tr(A^\dagger B)$, the four maps $P_0, P_E, P_F, P_\perp$ are mutually orthogonal self-adjoint projections summing to $\id$.
-Substituting $\Zmap_k = P_0 + P_E$, $\T_{-1} = P_0 + P_F$, $\T_k = P_0$, and $\id = P_0 + P_E + P_F + P_\perp$ into~\eqref{eq:QCD_op} at $\mu = 1$ yields~\eqref{eq:qcd_4proj}.
-
-(2) Since $\E_2^{\mathrm{QCD},k}(\rho)\big|_{\mu=1} = \bigoplus_{\Delta} \E_2^{\mathrm{QCD},k}(\Pi_{\Hcal_\Delta}\rho\Pi_{\Hcal_\Delta})\big|_{\mu=1}$ and both $\lambda_{\max}$ and purity $\Tr(\sigma^2)$ are convex, the global maximum over $\Dset(\C^d \otimes \C^d)$ is attained on a pure state $X = \proj{v}$ inside $\Hcal_0$.
-Write $\Phi_{\eta,\nu}(X) := \E_2^{\mathrm{QCD},k}(X)\big|_{\mu=1,\Hcal_0}$.
-By orthogonality of $P_0, P_E, P_F, P_\perp$ and $\lvert \eta \rvert, \nu, \lvert \eta\nu \rvert \le \alpha \le 1$,
+(1) Each of $A, B, C$ is the uniform average of conjugation by an abelian subgroup of unitaries ($\{X^m \otimes X^m\}$, $\{Z^n \otimes Z^{kn}\}$, $\{Z^n \otimes Z^{-n}\}$), hence a self-adjoint orthogonal projection on Hilbert-Schmidt space $\Bcal(\C^d \otimes \C^d)$.
+Since $Z^n \otimes Z^{kn}$ and $Z^{n'} \otimes Z^{-n'}$ are diagonal, $BC = CB$.
+For any $m,n,s \in \Z_d$, $(X^m \otimes X^m)(Z^n \otimes Z^{sn}) = \omega^{-mn(1+s)}(Z^n \otimes Z^{sn})(X^m \otimes X^m)$; because they commute up to a scalar phase, their conjugation actions commute identically on $\Bcal(\C^d \otimes \C^d)$, so $AB = BA = \T_k$ and $AC = CA = \T_{-1}$.
+Expanding the right-hand side of~\eqref{eq:qcd_3proj} gives $\eta((1-\nu)\Zmap_k + \nu\Zmap_{-1}) + (1-\eta)((1-\nu)\T_k + \nu\T_{-1}) = \E_2^{\mathrm{QCD},k}|_{\mu=1}$ by~\eqref{eq:QCD_op}.
+The spectral eigenvalues on the eight mutually orthogonal joint eigenspaces $V_{a,b,c}$ (projections $P_{a,b,c}$) are immediate from~\eqref{eq:qcd_3proj}:
 \begin{align*}
-\Tr\bigl(\Phi_{\eta,\nu}(X)^2\bigr)
-&= \norm{P_0(X)}_2^2 + \eta^2\norm{P_E(X)}_2^2 + \nu^2\norm{P_F(X)}_2^2 + (\eta\nu)^2\norm{P_\perp(X)}_2^2 \\
-&\le (1-\alpha^2)\norm{P_0(X)}_2^2 + \alpha^2\norm{X}_2^2.
+\gamma_{1,1,1} &= 1, & \gamma_{1,1,0} &= 1-\nu, & \gamma_{1,0,1} &= \nu, & \gamma_{1,0,0} &= 0, \\
+\gamma_{0,1,1} &= \eta, & \gamma_{0,1,0} &= \eta(1-\nu), & \gamma_{0,0,1} &= \eta\nu, & \gamma_{0,0,0} &= 0.
 \end{align*}
-Since $\norm{X}_2^2 = 1$ and $\norm{P_0(X)}_2^2 = \Tr(\T_k(X)^2) \le g/d$ by Theorem~\ref{thm:wedderburn}(3), this proves~\eqref{eq:qcd_purity}.
 
-For~\eqref{eq:qcd_lmax}, let $Y = \proj{w}$ be any rank-$1$ projector in $\Hcal_0$, and set $u := \norm{P_0(X)}_2$ and $t := \norm{P_0(Y)}_2$.
-By Theorem~\ref{thm:wedderburn}(3), $u^2, t^2 \le g/d$, and by Pythagoras $\norm{P_E(X)}_2^2 + \norm{P_F(X)}_2^2 + \norm{P_\perp(X)}_2^2 = 1 - u^2$ (and similarly $1 - t^2$ for $Y$).
-Applying Cauchy-Schwarz to~\eqref{eq:qcd_4proj} and then AM-GM ($ut \le \frac{u^2+t^2}{2}$ and $\sqrt{1-u^2}\sqrt{1-t^2} \le 1 - \frac{u^2+t^2}{2}$) yields
+(2) Write $E := \E_2^{\mathrm{QCD},k}\big|_{\mu=1}$ and $P := AB = \T_k = P_{1,1,1} + P_{1,1,0}$.
+Because $\eta \in [-\frac{1}{d-1}, 1]$ and $\nu \in [0,1]$, we have $\alpha = \max(\lvert \eta \rvert, \nu) \in [0,1]$, $\lvert \gamma_{a,b,c} \rvert \le 1$ on $\operatorname{ran}(P) = V_{1,1,1} \oplus V_{1,1,0}$, and $\lvert \gamma_{a,b,c} \rvert \le \alpha$ on all six eigenspaces comprising $\operatorname{ran}(P)^\perp = \bigoplus_{(a,b)\neq(1,1)} V_{a,b,c}$.
+By convexity of purity and $\lambda_{\max}$, let $X = \proj{\psi} \in \Dset(\C^d \otimes \C^d)$ be any pure state (no sector restriction).
+By orthogonality of the $P_{a,b,c}$,
 \begin{align*}
-\bra{w}\Phi_{\eta,\nu}(\proj{v})\ket{w}
-&= \langle P_0(Y), P_0(X)\rangle + \eta\langle P_E(Y), P_E(X)\rangle \\
-&\quad + \nu\langle P_F(Y), P_F(X)\rangle + \eta\nu\langle P_\perp(Y), P_\perp(X)\rangle \\
+\Tr\bigl(E(X)^2\bigr)
+&= \sum_{a,b,c \in \{0,1\}} \gamma_{a,b,c}^2 \norm{P_{a,b,c}(X)}_2^2
+\le \norm{P(X)}_2^2 + \alpha^2 \norm{(\id - P)(X)}_2^2 \\
+&= (1-\alpha^2)\norm{\T_k(X)}_2^2 + \alpha^2\norm{X}_2^2
+\le \frac{g}{d} + \alpha^2\Bigl(1 - \frac{g}{d}\Bigr),
+\end{align*}
+since $\norm{X}_2^2 = 1$ and $\norm{\T_k(X)}_2^2 = \Tr(\T_k(X)^2) \le g/d$ by Theorem~\ref{thm:wedderburn}(3), proving~\eqref{eq:qcd_purity}.
+
+For~\eqref{eq:qcd_lmax}, let $Y = \proj{w}$ be any rank-$1$ projector on $\C^d \otimes \C^d$, and set $u := \norm{P(X)}_2$ and $t := \norm{P(Y)}_2$.
+By Theorem~\ref{thm:wedderburn}(3), $u^2, t^2 \le g/d$, and by Pythagoras $\norm{(\id - P)(X)}_2^2 = 1 - u^2$ and $\norm{(\id - P)(Y)}_2^2 = 1 - t^2$.
+Applying Cauchy-Schwarz on $\operatorname{ran}(P)$ and $\operatorname{ran}(P)^\perp$ and then AM-GM ($ut \le \frac{u^2+t^2}{2}$ and $\sqrt{1-u^2}\sqrt{1-t^2} \le 1 - \frac{u^2+t^2}{2}$) yields
+\begin{align*}
+\bra{w}E(X)\ket{w}
+&= \sum_{a,b,c \in \{0,1\}} \gamma_{a,b,c}\langle P_{a,b,c}(Y), P_{a,b,c}(X)\rangle \\
 &\le u t + \alpha \sqrt{1 - u^2}\sqrt{1 - t^2}
 \le \alpha + (1-\alpha)\frac{u^2 + t^2}{2} \le \alpha + (1-\alpha)\frac{g}{d},
 \end{align*}
 proving~\eqref{eq:qcd_lmax}.
-By~\eqref{eq:spec_qcd_phig} at $\mu=1$, $\Phi_{\eta,\nu}(\proj{\Phi_g})$ has eigenvalues $\eta + (1-\eta)\frac{g}{d}$ (mult.\ $1$) and $(1-\eta)\frac{g}{d}$ (mult.\ $r-1$), whose sum of squares is $\frac{g}{d} + \eta^2(1-\frac{g}{d})$ for all $\eta \in [-\frac{1}{d-1}, 1]$ (including $\eta < 0$, since $\eta + (1-\eta)\frac{g}{d} \ge \frac{g-1}{d-1} \ge 0$), while $\Phi_{\eta,\nu}(\proj{\Phi_d})$ has purity $\frac{g}{d} + \nu^2(1-\frac{g}{d})$ and top eigenvalue $\nu + (1-\nu)\frac{g}{d}$.
-When $\eta < 0$ and $\nu < \lvert \eta \rvert$, the largest eigenvalue of $\Phi_{\eta,\nu}(\proj{\Phi_g})$ is $(1-\eta)\frac{g}{d} = (1+\lvert \eta \rvert)\frac{g}{d}$, which equals $\lvert \eta \rvert + (1-\lvert \eta \rvert)\frac{g}{d}$ if and only if $r = d/g = 2$ and is strictly smaller for $r \ge 3$.
+By~\eqref{eq:spec_qcd_phig} at $\mu=1$, $E(\proj{\Phi_g})$ has eigenvalues $\eta + (1-\eta)\frac{g}{d}$ (mult.\ $1$) and $(1-\eta)\frac{g}{d}$ (mult.\ $r-1$), whose sum of squares is $\frac{g}{d} + \eta^2(1-\frac{g}{d})$ for all $\eta \in [-\frac{1}{d-1}, 1]$ (since $\eta + (1-\eta)\frac{g}{d} \ge \frac{g-1}{d-1} \ge 0$), while $E(\proj{\Phi_d})$ has purity $\frac{g}{d} + \nu^2(1-\frac{g}{d})$ and top eigenvalue $\nu + (1-\nu)\frac{g}{d}$.
+When $\eta < 0$ and $\nu < \lvert \eta \rvert$, the largest eigenvalue of $E(\proj{\Phi_g})$ is $(1-\eta)\frac{g}{d} = (1+\lvert \eta \rvert)\frac{g}{d}$, which equals $\lvert \eta \rvert + (1-\lvert \eta \rvert)\frac{g}{d}$ if and only if $r = d/g = 2$ (and is strictly smaller for $r \ge 3$, where $(1+\lvert \eta \rvert)/r = \nu + (1-\nu)/r \iff \nu = \lvert \eta \rvert/(r-1)$).
 
 (3) At $\mu = 1$, $\nu = 0$, and $\eta \in [0,1]$, $\E_2^{\mathrm{QCD},k}(\rho) = \eta\Zmap_k(\rho) + (1-\eta)\T_k(\rho)$.
-For any pure state $\rho = \proj{\psi}$ and any $1 \le j \le r$, $\Phi_j(\eta\Zmap_k(\rho)) \le \eta\Tr(\Zmap_k(\rho)) = \eta$ and $\Phi_j((1-\eta)\T_k(\rho)) \le j(1-\eta)\frac{g}{d}$ by Theorem~\ref{thm:wedderburn}(3).
-By Ky Fan's inequality, $\Phi_j(\E_2^{\mathrm{QCD},k}(\rho)) \le \eta + j(1-\eta)\frac{g}{d}$ for all $1 \le j \le r$, which matches~\eqref{eq:spec_qcd_phig} at $\mu = 1$ with equality for every $j$.
+For any $\rho \in \Dset(\C^d \otimes \C^d)$ and any $1 \le j \le r$, $\Phi_j(\eta\Zmap_k(\rho)) \le \eta\Tr(\Zmap_k(\rho)) = \eta$ and $\Phi_j((1-\eta)\T_k(\rho)) \le j(1-\eta)\frac{g}{d}$ by Theorem~\ref{thm:wedderburn}(3).
+By Ky Fan's inequality, $\Phi_j(\E_2^{\mathrm{QCD},k}(\rho)) \le \eta + j(1-\eta)\frac{g}{d}$ for all $1 \le j \le r$, matching~\eqref{eq:spec_qcd_phig} at $\mu = 1$ with equality for every $j$.
 At $\mu = 1$ and $\nu = 1$, $\Zmap_{-1}(\proj{\Phi_d}) = \T_{-1}(\proj{\Phi_d}) = \proj{\Phi_d}$, so $S = 0$ and $C_2 = 2\log_2 d$.
+\end{proof}
+
+\begin{corollary}[Strict R\'enyi-$2$ separation over all maximally entangled states even at $\mu = 1$]
+\label{cor:mu1_s2_gap}
+For every $d \ge 4$ and $k \in \Z_d$ with $1 < g = \gcd(k+1, d) < d$, and every $0 < \nu < \eta < 1$, a pure input state $X = \proj{\psi}$ attains the global purity ceiling~\eqref{eq:qcd_purity} of $\E_2^{\mathrm{QCD},k}\big|_{\mu=1}$ only if $\Zmap_k(X) = X$ and $\Zmap_{-1}(X) = X$, which forces $\operatorname{SchmidtRank}(\ket{\psi}) \le g < d$.
+Consequently, at $\mu = 1$ and $0 < \nu < \eta < 1$, $\ket{\Phi_g}$ strictly beats \emph{every} maximally entangled state (including $\ket{\Psi_k}$) in R\'enyi-$2$ entropy $S_2$.
+\end{corollary}
+
+\begin{proof}
+When $0 < \nu < \eta < 1$, we have $\alpha = \eta$ and strict inequalities $\gamma_{1,1,0}^2 = (1-\nu)^2 < 1$ inside $\operatorname{ran}(P)$ and $\gamma_{1,0,1}^2 = \nu^2 < \eta^2$, $\gamma_{0,1,0}^2 = \eta^2(1-\nu)^2 < \eta^2$, $\gamma_{0,0,1}^2 = \eta^2\nu^2 < \eta^2$, $\gamma_{1,0,0}^2 = \gamma_{0,0,0}^2 = 0 < \eta^2$ inside $\operatorname{ran}(P)^\perp$.
+Hence equality in the purity chain of Theorem~\ref{thm:mu1_qcd}(2) forces $X \in V_{1,1,1} \oplus V_{0,1,1} \subseteq \operatorname{ran}(B) \cap \operatorname{ran}(C)$, i.e., $\Zmap_k(X) = X$ and $\Zmap_{-1}(X) = X$.
+By~\eqref{eq:TZ_entries}, any two computational-basis pairs $(i,j)$ and $(i',j')$ in the support of $\ket{\psi}$ must satisfy $(i-i') + k(j-j') \equiv 0 \pmod{d}$ and $(i-i') - (j-j') \equiv 0 \pmod{d}$.
+Subtracting gives $(k+1)(j-j') \equiv 0 \pmod{d} \iff r \mid (j-j')$, and then $i - i' \equiv j - j' \pmod{d}$.
+Fixing one pair $(i_0, j_0)$ in the support of $\ket{\psi}$, every pair in its support has the form $(i_0 + sr, j_0 + sr) \pmod{d}$ for $s \in \Z_g$, so $\ket{\psi}$ has at most $g$ nonzero Schmidt coefficients.
 \end{proof}
 
 Finally, we explain structurally why the coprime regime $\gcd(k+1, d) = 1$ (which includes every odd dimension $d \ge 3$ in the Karpov-Daems-Cerf channel $k=1$) exhibits no symplectic-radical entanglement enhancement at $\nu = 0$.
@@ -622,14 +751,14 @@ Let $d \ge 2$ and $k \in \Z_d$ satisfy $\gcd(k+1, d) = 1$ (in particular, $k=1$ 
 Then for both QD and QCD channels, every $\mu \in [0,1]$, every $\eta \in [0,1]$, and every bipartite state $\rho \in \Dset(\C^d \otimes \C^d)$,
 \begin{equation}
 \label{eq:thm5_lmax}
-\begin{aligned}
+\begin{split}
 \lambda_{\max}\bigl(\E_2^{\mathrm{QD/QCD},k}(\rho)\big|_{\nu=0}\bigr)
 &\le \mu\Bigl(\eta + \frac{1-\eta}{d}\Bigr) + (1-\mu)\Bigl(\eta + \frac{1-\eta}{d}\Bigr)^2 \\
 &= \lambda_{\max}\bigl(\E_2^{\mathrm{QD/QCD},k}(\proj{0,0})\big|_{\nu=0}\bigr),
-\end{aligned}
+\end{split}
 \end{equation}
 so product states globally minimize the output min-entropy $S_\infty$ for all $\mu, \eta \in [0,1]$.
-Furthermore, at both endpoints $\mu = 0$ (for all $d \ge 2$, $\eta \in [0,1]$) and $\mu = 1$ (for $\gcd(k+1, d) = 1$, $\nu=0$, $\eta \in [0,1]$), $\proj{0,0}$ achieves full Schur majorization $\spec(\E_2^{\mathrm{QD/QCD},k}(\rho)) \prec \spec(\E_2^{\mathrm{QD/QCD},k}(\proj{0,0}))$ over all $\rho \in \Dset(\C^d \otimes \C^d)$.
+Furthermore, at both endpoints $\mu = 0$ (for all $d \ge 2$, all $k \in \Z_d$, $\eta \in [0,1]$) and $\mu = 1$ (for $\gcd(k+1, d) = 1$, $\nu=0$, $\eta \in [0,1]$), $\proj{0,0}$ achieves full Schur majorization $\spec(\E_2^{\mathrm{QD/QCD},k}(\rho)) \prec \spec(\E_2^{\mathrm{QD/QCD},k}(\proj{0,0}))$ over all $\rho \in \Dset(\C^d \otimes \C^d)$.
 \end{theorem}
 
 \begin{proof}
@@ -647,14 +776,14 @@ By subadditivity of $\lambda_{\max}$,
 which equals $\lambda_{\max}(\E_2^{\mathrm{QD/QCD},k}(\proj{0,0}))$ from~\eqref{eq:spec_prod}.
 At $\mu = 1$, full Schur majorization follows from Theorem~\ref{thm:mu1_qd} (QD) and Theorem~\ref{thm:mu1_qcd}(3) (QCD) with $g = 1$.
 At $\mu = 0$, for any pure state $\ket{\psi}$ in QD, pass to its Schmidt basis where $\rho_A$ and $\rho_B$ share eigenvalues $\{p_i\}_{i=1}^d$ ($\sum p_i = 1$), so $M_A \otimes I + I \otimes M_B$ has eigenvalues $\{p_i + p_l\}_{i,l=1}^d$.
-For any subset $S \subset \{1,\dots,d\}^2$ of cardinality $j \le 2d - 1$, let $S$ contain $m$ diagonal pairs $(i,i)$ and $j-m$ off-diagonal pairs $(i,l)$ ($i \neq l$); then $\sum_{(i,i)\in S} 2p_i \le 2$ and each off-diagonal pair satisfies $p_i + p_l \le 1$, so $\sum_S (p_i + p_l) \le 2 + (j-m) \le j + 1$ when $m \ge 1$ and $\le j < j+1$ when $m = 0$.
-In QCD at $\mu = 0$, $\E_1^{\mathrm{QCD}} \otimes \E_1^{\mathrm{QCD}}$ is diagonal with entries $\eta^2 P_{i,l} + \eta a(P_i^A + P_l^B) + a^2$; for any $j \le 2d-1$ distinct pairs $(i,l) \in S$, writing $P_i^A + P_l^B = (P_i^A + P_l^B - P_{i,l}) + P_{i,l} \le 1 + P_{i,l}$ gives $\sum_S (P_i^A + P_l^B) \le j + \sum_S P_{i,l} \le j + 1$.
+For any subset $S_0 \subset \{1,\dots,d\}^2$ of cardinality $j \le 2d - 1$, let $S_0$ contain $m$ diagonal pairs $(i,i)$ and $j-m$ off-diagonal pairs $(i,l)$ ($i \neq l$); then $\sum_{(i,i)\in S_0} 2p_i \le 2$ and each off-diagonal pair satisfies $p_i + p_l \le 1$, so $\sum_{S_0} (p_i + p_l) \le 2 + (j-m) \le j + 1$ when $m \ge 1$ and $\le j < j+1$ when $m = 0$.
+In QCD at $\mu = 0$, $\E_1^{\mathrm{QCD}} \otimes \E_1^{\mathrm{QCD}}$ is diagonal with entries $\eta^2 P_{i,l} + \eta a(P_i^A + P_l^B) + a^2$; for any $j \le 2d-1$ distinct pairs $(i,l) \in S_0$, writing $P_i^A + P_l^B = (P_i^A + P_l^B - P_{i,l}) + P_{i,l} \le 1 + P_{i,l}$ gives $\sum_{S_0} (P_i^A + P_l^B) \le j + \sum_{S_0} P_{i,l} \le j + 1$.
 In both QD and QCD, all three terms of $(\E_1 \otimes \E_1)(\rho)$ thus have $j$-th Ky Fan partial sum bounded by $\eta^2 + \eta a \min(j+1, 2d) + j a^2$, which is attained identically at every $1 \le j \le d^2$ by $\ket{0,0}$, proving full Schur majorization at $\mu = 0$.
 \end{proof}
 
 \begin{remark}[Non-majorization at intermediate $\mu \in (0,1)$ in odd-$d$ QD]
 \label{rem:odd_nonmaj}
-While Theorem~\ref{thm:odd_coprime} establishes exact global $\lambda_{\max}$ optimality of $\ket{0,0}$ for all $\mu \in [0,1]$ and full Schur majorization at $\mu \in \{0,1\}$, full Schur majorization by $\ket{0,0}$ does \emph{not} hold at intermediate $\mu \in (0,1)$ in odd-$d$ QD channels, even among product states: for example, at $d=3$, $k=1$, $\mu = 3/10$, $\nu = 0$, $\eta = 7/10$, the product state $\ket{0,+}$, where $\ket{+} = \frac{1}{\sqrt{3}}(\ket{0}+\ket{1}+\ket{2})$, has a strictly larger $5$-th Ky Fan partial sum than $\ket{0,0}$ (excess $+0.02$), while still having strictly larger von Neumann entropy ($1.823802 > 1.754864$ bits), as verified in our adversarial test suite.
+While Theorem~\ref{thm:odd_coprime} establishes exact global $\lambda_{\max}$ optimality of $\ket{0,0}$ for all $\mu \in [0,1]$ and full Schur majorization at $\mu \in \{0,1\}$, full Schur majorization by $\ket{0,0}$ does \emph{not} hold at intermediate $\mu \in (0,1)$ in odd-$d$ QD channels, even among product states: for example, at $d=3$, $k=1$, $\mu = 3/10$, $\nu = 0$, $\eta = 7/10$, the product state $\ket{0,+}$, where $\ket{+} = \frac{1}{\sqrt{3}}(\ket{0}+\ket{1}+\ket{2})$, has a strictly larger $5$-th Ky Fan partial sum than $\ket{0,0}$ (excess $+0.02$), while still having strictly larger von Neumann entropy ($1.823802 > 1.754864$ bits, in agreement with~\eqref{eq:sep_qd_exact}), as verified in our adversarial test suite.
 \end{remark}
 
 \section{Certified Counterexamples, Phase Diagrams, and Five-Layer Verification}
@@ -663,45 +792,46 @@ While Theorem~\ref{thm:odd_coprime} establishes exact global $\lambda_{\max}$ op
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{fig_phase_diagram.pdf}
-\caption{Two-use mutual information $I(\E_2) = 4 - S(\E_2)$ (in bits, computed at $50$-digit precision) versus memory parameter $\mu$ at the Karpov-Daems-Cerf benchmark $d=4$, $\eta=0.8$, $\nu=0$~\cite{KDC06}. (a)~QCD channel: maximally entangled $\ket{\Phi_4}$ never beats product $\ket{0,0}$, whereas rank-$2$ $\ket{\Phi_2}$ crosses over at $\mu_c^{\Phi_2} \approx 0.841$ and achieves the global capacity at $\mu=1$ ($+0.378589$ bits above $\ket{0,0}$). (b)~QD channel: $\ket{\Phi_2}$ lowers the entanglement crossover from $\mu_c^{\mathrm{KDC}} \approx 0.589$ to $\mu_c^{\Phi_2} \approx 0.490$ and strictly beats $\ket{\Phi_4}$ on the entire interval $\mu \in [0,1)$.}
+\caption{Two-use mutual information $I(\E_2) = 4 - S(\E_2)$ (in bits, computed at $50$-digit precision) versus memory parameter $\mu$ at $d=4$, $\eta=0.8$, $\nu=0$, comparing the canonical Karpov-Daems-Cerf inputs $\ket{0,0}$ and $\ket{\Phi_4}$ against the rank-$2$ subgroup Bell state $\ket{\Phi_2}$. (a)~QCD channel: $\ket{\Phi_4}$ never beats $\ket{0,0}$, whereas $\ket{\Phi_2}$ crosses over at $\mu_c^{\Phi_2} \approx 0.841$ and achieves the global capacity at $\mu=1$ ($+0.378589$ bits above $\ket{0,0}$); for $\mu < 1$, Table~\ref{tab:counterexamples} certifies that $\ket{\Phi_2}$ strictly beats \emph{all} separable and \emph{all} maximally entangled states. (b)~QD channel (the benchmark of~\cite[Fig.~3]{KDC06}): $\ket{\Phi_2}$ lowers the entanglement crossover from $\mu_c^{\mathrm{KDC}} \approx 0.589$ to $\mu_c^{\Phi_2} \approx 0.490$ and strictly beats every maximally entangled state on the entire interval $\mu \in [0,1)$.}
 \label{fig:phase_diagram}
 \end{figure}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{fig_asymptotic_and_boundary.pdf}
-\caption{(a)~Full-correlation ($\mu=1$, $\nu=0$, $\eta=0.8$) QCD capacity advantage over product states $\ket{0,0}$ for even $d = 4, 6, \dots, 40$: maximally entangled $\ket{\Phi_d}$ drops monotonically further below zero, whereas rank-$2$ $\ket{\Phi_2}$ maintains a positive advantage converging from above to $1 - \eta = 0.20$ bits (Theorem~\ref{thm:refutation}(3)). (b)~Exact $\mu=1$ QCD phase diagram in $(\eta,\nu)$ for $d=4$ (Theorem~\ref{thm:mu1_qcd}(2)): the sharp phase boundary $\nu = \lvert \eta \rvert$ separates the rank-$2$ subgroup Bell phase $\ket{\Phi_2}$ from the maximally entangled phase $\ket{\Phi_d}$.}
+\caption{(a)~Full-correlation ($\mu=1$, $\nu=0$, $\eta=0.8$) QCD capacity advantage over all separable states (attained by $\ket{0,0}$) for even $d = 4, 6, \dots, 40$: KDC's canonical maximally entangled state $\ket{\Phi_d}$ drops monotonically further below zero, whereas rank-$2$ $\ket{\Phi_2}$ maintains a positive advantage converging from above to $1 - \eta = 0.20$ bits (Theorem~\ref{thm:refutation}(3)). (b)~Exact $\mu=1$ QCD phase diagram in $(\eta,\nu)$ for $d=4$ ($r=2$, Theorem~\ref{thm:mu1_qcd}(2)): the sharp phase boundary $\nu = \lvert \eta \rvert$ separates the rank-$2$ subgroup Bell phase $\ket{\Phi_2}$ from the maximally entangled phase $\ket{\Phi_d}$ for both $S_2$ and $S_\infty$ across $\eta \in [-1/3, 1]$ (for general $r \ge 3$, $\nu = \lvert \eta \rvert$ remains exact for $S_2$ across $\eta \in [-1/(d-1), 1]$ and for $S_\infty$ across $\eta \in [0, 1]$).}
 \label{fig:asymptotic}
 \end{figure}
 
-Table~\ref{tab:counterexamples} reports $16$ representative certified counterexample instances (out of $21$ certified in exact rational interval arithmetic by \texttt{verify/verify\_zero\_float.py} and cross-checked to $50$ digits by \texttt{verify/hp\_check.py}) covering both QCD and QD channels across even dimensions $d = 4, 6, 8, 10, 12$ ($k=1$, $g=2$) as well as generalized $k$-correlated Weyl channels including the odd composite dimension $d = 9$ ($k=2$, $g=3$, gain $+0.481655$ bits).
-Table~\ref{tab:crossovers} compares the Karpov-Daems-Cerf crossover threshold $\mu_c^{\mathrm{KDC}}$ against the true rank-$2$ subgroup Bell crossover $\mu_c^{\Phi_2}$ at KDC's benchmark $\eta = 0.8$, $\nu = 0$ for even $d \in \{4, 6, 8, 10, 12, 20, 40\}$, illustrated visually in Figures~\ref{fig:phase_diagram} and~\ref{fig:asymptotic}.
+Table~\ref{tab:counterexamples} reports all $16$ certified all-separable and all-maximally-entangled counterexample instances computed in exact rational interval arithmetic by \texttt{verify/verify\_zero\_float.py} (interval width $< 10^{-23}$) and cross-checked in $50$-digit precision by \texttt{verify/hp\_check.py}.
+Every row satisfies $\gcd(k,d) = 1$, $\nu = 0$, and $\mu < 1$, and certifies strictly positive gain against \emph{every} separable state (via~\eqref{eq:sep_qd_exact} for QD and~\eqref{eq:sep_concavity_lb} for QCD) and \emph{every} maximally entangled state (via~\eqref{eq:maj_qd_allme} and~\eqref{eq:maj_qcd_allme}), covering both QCD and QD channels across even dimensions $d = 4, 6, 8, 10, 12$ ($k=1$, $g=2$) as well as the generalized $k$-correlated odd composite dimension $d = 9$ ($k=2$, $g=3$).
+Table~\ref{tab:crossovers} reports $50$-digit numerical crossover thresholds comparing KDC's canonical state $\ket{\Phi_d}$ against $\ket{\Phi_2}$ relative to $\ket{0,0}$ at $\eta = 0.8$, $\nu = 0$ for even $d \in \{4, 6, 8, 10, 12, 20, 40\}$, illustrated visually in Figures~\ref{fig:phase_diagram} and~\ref{fig:asymptotic}.
 
 \begin{table}[t]
 \centering
 \small
-\caption{Certified von Neumann entropy counterexamples refuting the Karpov-Daems-Cerf maximality conjecture across even $d \in \{4,6,8,10,12\}$ ($k=1, g=2$) and generalized $k$-correlated channels ($d=6,8,9$). Every row is certified strictly positive in zero-float rational interval arithmetic (\texttt{verify/verify\_zero\_float.py}, interval width $< 10^{-23}$) and verified to $50$ digits (\texttt{verify/hp\_check.py}). Gain $= \min(S_{\mathrm{prod}}, S_{\max}) - S_{\Phi_g}$ in bits.}
+\caption{All $16$ certified von Neumann entropy counterexamples refuting maximal-entanglement sufficiency over \emph{all} separable states $\rho_{\mathrm{sep}} \in \SEP$ and \emph{all} maximally entangled states $M \in \ME$ across even $d \in \{4,6,8,10,12\}$ ($k=1, g=2$) and odd composite $d=9$ ($k=2, g=3$). Every row has $\gcd(k,d) = 1$, $\nu = 0$, and $\mu < 1$; $S_{\mathrm{sep}}^{\mathrm{lb}}$ is the exact separable minimum $S(\ket{0,0})$ (QD,~\eqref{eq:sep_qd_exact}) or global concavity lower bound $(2-\mu)S_{\mathrm{single}}$ (QCD,~\eqref{eq:sep_concavity_lb}); $S_{\ME}^{\mathrm{lb}}$ is $S(\ket{\Phi_d})$ (QD,~\eqref{eq:maj_qd_allme}) or $S(\lambda^{\ME})$ (QCD,~\eqref{eq:maj_qcd_allme}). Every row is certified strictly positive in zero-float rational interval arithmetic (\texttt{verify/verify\_zero\_float.py}, interval width $< 10^{-23}$) and verified to $50$ digits (\texttt{verify/hp\_check.py}). Gain $= \min(S_{\mathrm{sep}}^{\mathrm{lb}}, S_{\ME}^{\mathrm{lb}}) - S_{\Phi_g}$ in bits.}
 \label{tab:counterexamples}
 \begin{tabular}{@{}lccccccrrrr@{}}
 \toprule
-Channel & $d$ & $k$ & $g$ & $\mu$ & $\nu$ & $\eta$ & $S_{\mathrm{prod}}$ & $S_{\max}$ & $S_{\Phi_g}$ & Gain [bits] \\
+Channel & $d$ & $k$ & $g$ & $\mu$ & $\nu$ & $\eta$ & $S_{\mathrm{sep}}^{\mathrm{lb}}$ & $S_{\ME}^{\mathrm{lb}}$ & $S_{\Phi_g}$ & Gain [bits] \\
 \midrule
-QCD & $4$ & $1$ & $2$ & $1$ & $0$ & $4/5$ & $0.847585$ & $1.000000$ & $0.468996$ & $+0.378589$ \\
-QCD & $4$ & $1$ & $2$ & $1$ & $1/2$ & $4/5$ & $0.847585$ & $0.811278$ & $0.468996$ & $+0.342283$ \\
-QCD & $4$ & $1$ & $2$ & $19/20$ & $0$ & $4/5$ & $0.957413$ & $1.269226$ & $0.729389$ & $+0.228023$ \\
-QCD & $6$ & $1$ & $2$ & $1$ & $0$ & $4/5$ & $1.037010$ & $1.584963$ & $0.699843$ & $+0.337168$ \\
-QCD & $8$ & $1$ & $2$ & $1$ & $0$ & $4/5$ & $1.160303$ & $2.000000$ & $0.847585$ & $+0.312718$ \\
-QCD & $10$ & $1$ & $2$ & $1$ & $0$ & $4/5$ & $1.250664$ & $2.321928$ & $0.954310$ & $+0.296354$ \\
-QCD & $12$ & $1$ & $2$ & $1$ & $0$ & $4/5$ & $1.321544$ & $2.584963$ & $1.037010$ & $+0.284534$ \\
+QCD & $4$ & $1$ & $2$ & $19/20$ & $0$ & $4/5$ & $0.889964$ & $0.777790$ & $0.729389$ & $+0.048400$ \\
+QCD & $4$ & $1$ & $2$ & $9/10$ & $0$ & $4/5$ & $0.932343$ & $1.020699$ & $0.924729$ & $+0.007614$ \\
+QCD & $6$ & $1$ & $2$ & $19/20$ & $0$ & $4/5$ & $1.088861$ & $1.051564$ & $0.974556$ & $+0.077008$ \\
+QCD & $8$ & $1$ & $2$ & $19/20$ & $0$ & $4/5$ & $1.218318$ & $1.228273$ & $1.130873$ & $+0.087445$ \\
+QCD & $10$ & $1$ & $2$ & $19/20$ & $0$ & $4/5$ & $1.313197$ & $1.356797$ & $1.243550$ & $+0.069647$ \\
+QCD & $12$ & $1$ & $2$ & $19/20$ & $0$ & $4/5$ & $1.387621$ & $1.456945$ & $1.330741$ & $+0.056880$ \\
 QD & $4$ & $1$ & $2$ & $7/10$ & $0$ & $4/5$ & $1.287839$ & $1.190272$ & $1.141333$ & $+0.048938$ \\
+QD & $4$ & $1$ & $2$ & $17/20$ & $0$ & $4/5$ & $1.111104$ & $0.879049$ & $0.855116$ & $+0.023933$ \\
 QD & $4$ & $1$ & $2$ & $1/2$ & $0$ & $2/5$ & $3.014509$ & $2.887846$ & $2.826525$ & $+0.061322$ \\
 QD & $6$ & $1$ & $2$ & $7/10$ & $0$ & $4/5$ & $1.558517$ & $1.515643$ & $1.435169$ & $+0.080474$ \\
 QD & $6$ & $1$ & $2$ & $1/2$ & $0$ & $2/5$ & $3.776223$ & $3.708258$ & $3.599295$ & $+0.108963$ \\
 QD & $8$ & $1$ & $2$ & $17/20$ & $0$ & $4/5$ & $1.496754$ & $1.341240$ & $1.288980$ & $+0.052260$ \\
+QD & $10$ & $1$ & $2$ & $17/20$ & $0$ & $4/5$ & $1.606081$ & $1.473327$ & $1.410543$ & $+0.062783$ \\
 QD & $12$ & $1$ & $2$ & $17/20$ & $0$ & $4/5$ & $1.691252$ & $1.576479$ & $1.504607$ & $+0.071872$ \\
-QCD & $6$ & $2$ & $3$ & $1$ & $0$ & $3/5$ & $1.692272$ & $1.000000$ & $0.721928$ & $+0.278072$ \\
-QCD & $8$ & $3$ & $4$ & $1$ & $0$ & $3/5$ & $1.916642$ & $1.000000$ & $0.721928$ & $+0.278072$ \\
-QCD & $9$ & $2$ & $3$ & $1$ & $0$ & $3/5$ & $2.005599$ & $1.584963$ & $1.103307$ & $+0.481655$ \\
+QCD & $9$ & $2$ & $3$ & $19/20$ & $0$ & $3/5$ & $2.105879$ & $1.570220$ & $1.528282$ & $+0.041938$ \\
+QD & $9$ & $2$ & $3$ & $17/20$ & $0$ & $3/5$ & $2.606080$ & $1.994330$ & $1.951613$ & $+0.042716$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -709,7 +839,7 @@ QCD & $9$ & $2$ & $3$ & $1$ & $0$ & $3/5$ & $2.005599$ & $1.584963$ & $1.103307$
 \begin{table}[t]
 \centering
 \small
-\caption{Crossover thresholds and full-correlation ($\mu=1$) QCD capacity gains at the Karpov-Daems-Cerf benchmark $\eta = 0.8$, $\nu = 0$ ($k=1$, $g=2$), computed to $50$ digits by \texttt{verify/hp\_check.py}. In QCD, maximally entangled $\ket{\Phi_d}$ never beats $\ket{0,0}$ (denoted ``none''), whereas $\ket{\Phi_2}$ crosses over cleanly and retains a persistent advantage converging to $1 - \eta = 0.200000$ bits.}
+\caption{Numerical $50$-digit crossover thresholds (root-finding on $[0,1]$ in \texttt{verify/hp\_check.py}) and full-correlation ($\mu=1$) QCD capacity gains relative to $\ket{0,0}$ at $\eta = 0.8$, $\nu = 0$ ($k=1$, $g=2$). In QCD, KDC's canonical state $\ket{\Phi_d}$ never beats $\ket{0,0}$ on $[0,1]$ (denoted ``none''), whereas $\ket{\Phi_2}$ crosses over cleanly and retains a persistent advantage converging to $1 - \eta = 0.200000$ bits.}
 \label{tab:crossovers}
 \begin{tabular}{@{}rrrrrrr@{}}
 \toprule
@@ -726,21 +856,21 @@ $40$ & $0.845056$ & $0.586427$ & none & $0.906910$ & $+0.233890$ & $-2.579460$ \
 \end{tabular}
 \end{table}
 
-To ensure complete reproducibility and zero computational gaps, the companion MIT-licensed repository (\texttt{https://github.com/lluiseriksson/weyl-memory-channel-capacities}) implements five independent verification layers.
-Tables~\ref{tab:lean} and~\ref{tab:coverage} record the exact scope of each formal and computational artifact without overstating coverage.
+To ensure complete reproducibility and clear attribution of formal versus computational scope, the companion MIT-licensed repository at \url{https://github.com/lluiseriksson/weyl-memory-channel-capacities} (release tag \texttt{v1.1}) implements five independent verification layers.
+Tables~\ref{tab:lean} and~\ref{tab:coverage} record the exact scope of each artifact without overstating coverage.
 
 \begin{table}[t]
 \centering
 \small
-\caption{Honest Lean~4.36.0 formalization scope (pure \texttt{Init} only, \texttt{warningAsError = true}, $0$ \texttt{sorry}/\texttt{admit}/\texttt{native\_decide}, all $26$ theorems audited via \texttt{WeylMemory/AuditAxioms.lean} with standard axioms $\subseteq \{\mathrm{propext}, \mathrm{Quot.sound}\}$). Complex Hilbert-space unitary diagonalization, Ky Fan eigenvalue subadditivity, and real-analytic logarithmic continuity remain paper proofs backed by the exact-$\Q$ and numerical verification suites.}
+\caption{Honest Lean~4.36.0 formalization scope (pure \texttt{Init} only, \texttt{warningAsError = true}, $0$ \texttt{sorry}/\texttt{admit}/\texttt{native\_decide}, all $30$ theorems audited via \texttt{WeylMemory/AuditAxioms.lean} with standard axioms $\subseteq \{\mathrm{propext}, \mathrm{Quot.sound}\}$). Complex Hilbert-space unitary diagonalization, Ky Fan eigenvalue subadditivity, L\"owner operator monotonicity of $\ln$, and real-analytic logarithmic continuity remain paper proofs backed by the exact-$\Q$ and numerical verification suites.}
 \label{tab:lean}
-\begin{tabular}{@{}llc>{\raggedright\arraybackslash}p{5.3cm}@{}}
+\begin{tabular}{@{}llc>{\raggedright\arraybackslash}p{5.4cm}@{}}
 \toprule
 Module & Category & Theorems & Formalized content \\
 \midrule
-\texttt{WeylMemory/Basic.lean} & Universal all-dim & $11$ & Symplectic radical divisibility, $\ket{\Phi_g}$ phase and $\nu$-invariance, QCD eigenvalue packing $g+r-1 \le gr$, exact $d^2$ multiplicity conservation (QD, QCD, product), AM-GM $\lambda_{\max}$ core, orthogonal purity core, QD $\lambda_{\max}$ threshold equivalence. \\
+\texttt{WeylMemory/Basic.lean} & Universal all-dim & $14$ & Symplectic radical divisibility, $\ket{\Phi_g}$ phase and $\nu$-invariance, reflection-state $\ket{\Psi_k}$ phase and $r$-periodicity, QCD eigenvalue packing $g+r-1 \le gr$, exact $d^2$ multiplicity conservation, QD separable discriminant nonnegativity, AM-GM $\lambda_{\max}$ core, full-space $8$-eigenspace orthogonal purity core, QD $\lambda_{\max}$ threshold equivalence. \\
 \texttt{WeylMemory/Majorization.lean} & Universal all-dim & $8$ & Discrete range-sum algebra, monotone block-average inequality, full all-dimension \texttt{flat\_tail\_majorization} theorem (Lemma~\ref{lem:flat_tail}), QD and $\mu=1$ prefix dominance, Theorem~\ref{thm:mu1_qd} Ky Fan sum identity. \\
-\texttt{WeylMemory/Certificates.lean} & Concrete $\Q$-scaled & $7$ & Exact integer-scaled strict majorization certificates for QCD ($d=4,6,8$ at $g=2$; $d=9,k=2,g=3$), QD ($d=4,\mu=7/10$), and QD $\lambda_{\max}$ threshold at $\eta=4/5$. \\
+\texttt{WeylMemory/Certificates.lean} & Concrete $\Q$-scaled & $8$ & Exact integer-scaled strict majorization certificates for QCD ($d=4,6,8$ at $g=2$; $d=9,k=2,g=3$; partial-memory $d=4,\mu=19/20$ against universal $\lambda^{\ME}$), QD ($d=4,\mu=7/10$), and QD $\lambda_{\max}$ threshold at $\eta=4/5$. \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -750,14 +880,14 @@ Module & Category & Theorems & Formalized content \\
 \small
 \caption{Exact verification coverage across scripts and automated checks.}
 \label{tab:coverage}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{9.9cm}@{}}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{10.4cm}@{}}
 \toprule
 Artifact & Exact verified scope \\
 \midrule
-\texttt{verify/verify\_zero\_float.py} & Self-audited AST $(0,0,0)$ (zero \texttt{float()}, zero float literals, zero float imports). Certifies $660$ exact-$\Q$ strict Schur majorization instances, $21$ rational-interval von Neumann entropy counterexample gaps (all rows of Table~\ref{tab:counterexamples}, interval width $< 10^{-23}$), exact rational checks of Theorems~\ref{thm:mu1_qd}, \ref{thm:mu1_qcd}, \ref{thm:odd_coprime}, and~\eqref{eq:lmax_window}. Outputs \texttt{certs/zero\_float\_cert.json}. \\
-\texttt{verify/hp\_check.py} & $50$-digit \texttt{mpmath} cross-check of all $21$ Table~\ref{tab:counterexamples} rows, all $7$ Table~\ref{tab:crossovers} crossover and $\mu=1$ rows, and the $O((\log d)/d)$ asymptotic expansion~\eqref{eq:asym_gain} at $d = 10^4 g$. Outputs \texttt{certs/hp\_results.json} (\texttt{HP\_ALL\_PASS}). \\
-\texttt{tests/test\_adversarial.py} & \texttt{pytest -v -W error} ($8$ tests): brute-force $d^4$ Weyl sum vs.\ Proposition~\ref{prop:closed_form} ($< 10^{-14}$), explicit unitary $V_k$ and~\eqref{eq:Tk_wedderburn} across $9$ $(d,k)$ pairs, $\nu$-invariance of $\ket{\Phi_g}$, random-state adversarial tests of Theorems~\ref{thm:mu1_qd}, \ref{thm:mu1_qcd}, \ref{thm:odd_coprime}, negative-$\eta$ $r=2$ vs.\ $r \ge 3$ boundary, and Remark~\ref{rem:odd_nonmaj} negative control. \\
-\texttt{verify/check\_tex\_parity.py} & Parses real LaTeX cells of Tables~\ref{tab:counterexamples} and~\ref{tab:crossovers} against \texttt{certs/hp\_results.json} and \texttt{certs/zero\_float\_cert.json}, verifies zero em/en dashes in prose, canonical author spelling, Lean axiom subset $\subseteq \{\mathrm{propext}, \mathrm{Quot.sound}\}$, and \texttt{SHA256SUMS}. \\
+\texttt{verify/verify\_zero\_float.py} & Self-audited AST $(0,0,0)$ (zero \texttt{float()}, zero float literals, zero float imports). Certifies $484$ exact-$\Q$ strict Schur majorization instances (against universal $\lambda^{\ME}$ and $\ket{0,0}$), all $16$ Table~\ref{tab:counterexamples} rational-interval von Neumann entropy counterexample gaps (width $< 10^{-23}$), exact rational checks of Theorems~\ref{thm:mu1_qd}, \ref{thm:mu1_qcd} (all $8$ full-space eigenspaces and $r=1,2,3$ negative-$\eta$ boundaries), \ref{thm:odd_coprime}, and~\eqref{eq:lmax_window}. Outputs \texttt{certs/zero\_float\_cert.json}. \\
+\texttt{verify/hp\_check.py} & $50$-digit \texttt{mpmath} cross-check of all $16$ Table~\ref{tab:counterexamples} rows (exact $16/16$ cardinality parity with \texttt{verify\_zero\_float.py}), numerical root-finding for all $7$ Table~\ref{tab:crossovers} rows (does not independently prove crossing uniqueness), and $O((\log d)/d)$ asymptotic checks~\eqref{eq:asym_gain} at $d = 10^4 g$. Outputs \texttt{certs/hp\_results.json} (\texttt{HP\_ALL\_PASS}). \\
+\texttt{tests/test\_adversarial.py} & \texttt{pytest -v -W error} ($11$ tests): brute-force $d^4$ Weyl sum vs.\ Proposition~\ref{prop:closed_form} ($< 10^{-14}$), explicit unitary $V_k$ and~\eqref{eq:Tk_wedderburn} across $9$ $(d,k)$ pairs, $\nu$-invariance of $\ket{\Phi_g}$, full-space $3$-projection factorization~\eqref{eq:qcd_3proj} plus explicit inter-sector coherence state $(\ket{0,0}+\ket{1,3})/\sqrt{2}$, reflection state $\ket{\Psi_k}$ tie at $(\mu,\nu)=(1,0)$ and strict loss for $\mu<1$ or $0<\nu<\eta<1$, random-state tests of global ALL-SEP/ALL-ME bounds and Theorems~\ref{thm:mu1_qd} to~\ref{thm:odd_coprime}, negative-$\eta$ $r=1,2,3$ boundaries, Remark~\ref{rem:odd_nonmaj}, and $16/16$ JSON cert agreement. \\
+\texttt{verify/check\_tex\_parity.py} & Parses real LaTeX cells of Tables~\ref{tab:counterexamples} ($16/16$) and~\ref{tab:crossovers} ($7/7$) against \texttt{certs/hp\_results.json} and \texttt{certs/zero\_float\_cert.json}, verifies single \texttt{\textbackslash documentclass}, zero em/en dashes in prose, canonical author spelling, and all $30/30$ Lean theorem axioms $\subseteq \{\mathrm{propext}, \mathrm{Quot.sound}\}$. \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -765,16 +895,17 @@ Artifact & Exact verified scope \\
 \section{Conclusion}
 \label{sec:conclusion}
 
-We have completely resolved the Karpov-Daems-Cerf conjecture~\cite{KDC06} for two-use $d$-dimensional correlated discrete Weyl memory channels and established the exact symplectic mechanism governing entanglement enhancement in arbitrary dimension $d \ge 2$.
-Whenever the symplectic radical order $g = \gcd(k+1, d)$ satisfies $1 < g < d$ (which in the Karpov-Daems-Cerf channel $k=1$ occurs precisely in every even dimension $d = 2m \ge 4$ with $g = 2$), the canonical subgroup Bell state $\ket{\Phi_g}$ of Schmidt rank $g$ strictly Schur-majorizes the maximally entangled state $\ket{\Phi_d}$ under phase-correlated noise ($\nu=0$) and strictly outperforms both product and maximally entangled states across an explicit open parameter region for both QD and QCD channels, while retaining a persistent asymptotic advantage $(1-\eta)\log_2 g > 0$ bits at $\mu=1$.
-At full correlation ($\mu = 1$), exact global majorization capacities hold for all QD channels (Theorem~\ref{thm:mu1_qd}) and for $\nu \in \{0,1\}$ QCD channels (Theorem~\ref{thm:mu1_qcd}(3)), while exact global $S_\infty$ and $S_2$ optima for all $\mu=1$ QCD channels are governed by the sharp phase boundary $\nu = \lvert \eta \rvert$ between $\ket{\Phi_g}$ and $\ket{\Phi_d}$ (Theorem~\ref{thm:mu1_qcd}(2)).
+We have refuted the Karpov-Daems-Cerf conjecture~\cite{KDC06} for two-use $d$-dimensional correlated discrete Weyl memory channels and established the exact symplectic mechanism governing entanglement enhancement in arbitrary dimension $d \ge 2$.
+Whenever the symplectic radical order $g = \gcd(k+1, d)$ satisfies $1 < g < d$ (which in the original Karpov-Daems-Cerf channel $k=1$ occurs precisely in every even dimension $d = 2m \ge 4$ with $g = 2$, and in the generalized $k$-correlated extension occurs in every composite dimension $d \ge 4$ admitting $1 < g < d$, including odd composite $d=9, k=2, g=3$), the canonical subgroup Bell state $\ket{\Phi_g}$ of Schmidt rank $g$ strictly Schur-majorizes the output of \emph{every} maximally entangled state at $\nu=0$ for all $\mu \in [0,1)$ and $\eta \in (0,1)$, while strictly majorizing \emph{every} separable state at $\mu = 1$ (Theorem~\ref{thm:refutation}).
+Consequently, for every fixed continuous strictly Schur-concave entropy functional $F$, there exists a non-empty open region in $(\mu,\nu)$ where $\ket{\Phi_g}$ strictly beats all separable states and all maximally entangled states simultaneously in both QD and QCD channels (with explicit min-entropy window $\frac{2\eta}{g+2\eta} < \mu < 1$ in QD at $\nu=0$ and $16$ exact rational interval counterexamples in Table~\ref{tab:counterexamples}), while retaining a persistent asymptotic advantage $(1-\eta)\log_2 g > 0$ bits over all separable states at $\mu=1$.
+At full correlation ($\mu = 1$), exact global two-use Holevo capacities and all-R\'enyi majorization optima hold for all QD channels with $\eta \in [0,1]$ (Theorem~\ref{thm:mu1_qd}) and for $\nu \in \{0,1\}$ QCD channels with $\eta \in [0,1]$ (Theorem~\ref{thm:mu1_qcd}(3)), while exact global $S_2$ optima across $\eta \in [-1/(d-1), 1]$ and exact global $S_\infty$ optima across $\eta \in [0,1]$ (and for $r=2$ across $\eta \in [-1/(d-1), 1]$) are governed by the sharp phase boundary $\nu = \lvert \eta \rvert$ between $\ket{\Phi_g}$ and $\ket{\Phi_d}$ whenever $r \ge 2$ (Theorem~\ref{thm:mu1_qcd}(2), with $\ket{\Phi_g}$ strictly beating all maximally entangled states in $S_2$ for $0 < \nu < \eta < 1$ by Corollary~\ref{cor:mu1_s2_gap}).
 In the coprime regime $\gcd(k+1, d) = 1$ (including all odd $d \ge 3$ at $k=1$), product states globally optimize the output min-entropy at $\nu = 0$ for all $\mu,\eta \in [0,1]$ and achieve full Schur majorization at $\mu \in \{0,1\}$ (Theorem~\ref{thm:odd_coprime}).
 
 \appendix
 \section{Self-Contained Verification and Reproducibility Protocol}
 \label{app:repro}
 
-All code, certificates, Lean~4.36.0 proofs, figures, and LaTeX sources are archived under the MIT license at \texttt{https://github.com/lluiseriksson/weyl-memory-channel-capacities} with LF line endings enforced via \texttt{.gitattributes} and integrity manifest \texttt{SHA256SUMS}.
+All code, certificates, Lean~4.36.0 proofs, figures, and LaTeX sources (\texttt{paper/main.tex}) are archived under the MIT license at \url{https://github.com/lluiseriksson/weyl-memory-channel-capacities} (release tag \texttt{v1.1}) with LF line endings enforced via \texttt{.gitattributes} and integrity manifest \texttt{SHA256SUMS}.
 From a clean clone of the repository with Python~3.12+ (\texttt{mpmath}, \texttt{numpy}, \texttt{scipy}, \texttt{matplotlib}, \texttt{pytest}), Lean~4.36.0 (\texttt{lean-toolchain}), and TeX Live, every computational and formal claim in this manuscript is reproduced by running:
 \begin{verbatim}
 python verify/verify_zero_float.py
@@ -785,33 +916,42 @@ python scripts/make_figures.py
 python verify/check_tex_parity.py
 sha256sum -c SHA256SUMS
 \end{verbatim}
-Exact expected outputs: \texttt{AST\_AUDIT = (0, 0, 0) (PASS)} and \texttt{ZERO\_FLOAT\_ALL\_PASS} from \texttt{verify/verify\_zero\_float.py}; \texttt{HP\_ALL\_PASS} from \texttt{verify/hp\_check.py}; $8/8$ passed with zero warnings from \texttt{pytest -v -W error}; $0$ warnings and all $26$ theorems depending solely on standard axioms $\subseteq \{\mathrm{propext}, \mathrm{Quot.sound}\}$ from \texttt{AuditAxioms.lean}; \texttt{TEX\_PARITY\_ALL\_PASS} from \texttt{verify/check\_tex\_parity.py}; and $100\%$ \texttt{OK} from \texttt{sha256sum -c SHA256SUMS}.
-The repository metadata, tag, commit hash, and per-file SHA-256 checksums for all tracked source files (including \texttt{paper/main.tex}) are recorded in \texttt{SHA256SUMS} and verified automatically on every push by GitHub Actions CI (\texttt{.github/workflows/ci.yml}).
+Exact expected outputs:
+\begin{itemize}
+\item \texttt{verify/verify\_zero\_float.py}: \texttt{AST\_AUDIT = (0, 0, 0) (PASS)}, \\
+\texttt{STRICT\_MAJORIZATION\_CHECKS = 484 (ALL PASS)}, \\
+\texttt{ENTROPY\_GAP\_CERTIFICATES = 16}, and \texttt{ZERO\_FLOAT\_ALL\_PASS}.
+\item \texttt{verify/hp\_check.py}: \texttt{HP\_ALL\_PASS}.
+\item \texttt{pytest -v -W error}: $11/11$ passed with zero warnings.
+\item \texttt{WeylMemory/AuditAxioms.lean}: $0$ warnings and all $30$ theorems depending solely on standard axioms $\subseteq \{\mathrm{propext}, \mathrm{Quot.sound}\}$.
+\item \texttt{verify/check\_tex\_parity.py}: \texttt{TABLE1\_PARITY = 16/16 EXACT}, \texttt{TABLE2\_PARITY = 7/7 EXACT}, \texttt{LEAN\_AXIOMS\_AUDIT = 30/30}, and \texttt{TEX\_PARITY\_ALL\_PASS}.
+\item \texttt{sha256sum -c SHA256SUMS}: $100\%$ \texttt{OK}.
+\end{itemize}
+Per-file SHA-256 checksums for all tracked source files (including \texttt{paper/main.tex}, \texttt{verify/*.py}, \texttt{tests/test\_adversarial.py}, \texttt{lean/WeylMemory/*.lean}, and \texttt{certs/*.json}) are recorded in \texttt{SHA256SUMS} and verified automatically on every push and release tag by GitHub Actions CI (\texttt{.github/workflows/ci.yml}).
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \scriptsize
-\caption{SHA-256 checksums of verification scripts, Lean~4.36.0 source modules, and generated certificates (all LF-normalized; full manifest including \texttt{paper/main.tex} and figures is in \texttt{SHA256SUMS}).}
+\caption{Full SHA-256 digests (LF-normalized blobs) of the core verification scripts, Lean~4.36.0 modules, and JSON certificates archived at release tag \texttt{v1.1}. The digest of \texttt{paper/main.tex} itself and all auxiliary files is recorded in \texttt{SHA256SUMS}.}
 \label{tab:sha256}
 \begin{tabular}{@{}ll@{}}
 \toprule
-File path & SHA-256 (hex) \\
+Repository path & SHA-256 digest \\
 \midrule
-\texttt{verify/verify\_zero\_float.py} & \texttt{667673dbb209894c99ecfeafe60dfc6d168191834345700a0ddd23aae4f50c1b} \\
-\texttt{verify/hp\_check.py} & \texttt{b6d055f61c2e442325ab99104bddfb616aab9036e7a9d9ee832ed2ff146c270f} \\
-\texttt{verify/check\_tex\_parity.py} & \texttt{2d5ce98d2f3d6602b642074417a3014f817356a3e09f073fce68dc42a154e286} \\
-\texttt{tests/test\_adversarial.py} & \texttt{1e325db744e1bf938ed9626e0a54853632cd733f446b18e7b8d9053177bc8989} \\
+\texttt{verify/verify\_zero\_float.py} & \texttt{ad2f6e130e3404fe7db67ebd32b080dfdcda14f04c0dbb280f2bcfa8691dd132} \\
+\texttt{verify/hp\_check.py} & \texttt{c2b6245947e4164cba4207c94f493237b6486cc940627b92389b6ed2e42a8d32} \\
+\texttt{verify/check\_tex\_parity.py} & \texttt{8282a0a0ed48a41926780a1edc3739c106222400cdf3221496a318f322f6ed67} \\
+\texttt{tests/test\_adversarial.py} & \texttt{af1759e644b146553d378392f3a21d498f27ced689eaa56cb277570a2fb1c33a} \\
 \texttt{scripts/make\_figures.py} & \texttt{0bef7a4312ef8801e40026b6fb9cf96e1f299115da963506f7a0357544f4df5c} \\
-\texttt{lean/WeylMemory/Basic.lean} & \texttt{a78430052136beb018bf18a62a5cfbec2e95cef8b9f45d98aba82801ffe13aef} \\
+\texttt{lean/WeylMemory/Basic.lean} & \texttt{6ca7d576a823a6dc4a68bceaae5240712ea696fa6d301fa32191c5739650a135} \\
 \texttt{lean/WeylMemory/Majorization.lean} & \texttt{b06ff43e9621c63104c0dd1a0212a0ae33f18e14e5462d7969f9833f35986c19} \\
-\texttt{lean/WeylMemory/Certificates.lean} & \texttt{1c5431c559f03acad7e9b292cfbb016eec33065bff6070329961174407a33a36} \\
-\texttt{lean/WeylMemory/AuditAxioms.lean} & \texttt{a04ecd70c1c3d2a7a2558d82fcb08d6d328369f925e74c6c76c7118aefe51062} \\
-\texttt{certs/zero\_float\_cert.json} & \texttt{3fe90610ac2b7a5112f2d5c20acebe8ac44f856e1d605bb7deb3159206f18352} \\
-\texttt{certs/hp\_results.json} & \texttt{519879d933556b0614d14bae6e25ff16f1e14b9094d23cb60afff04ae7306da0} \\
+\texttt{lean/WeylMemory/Certificates.lean} & \texttt{7d799df64f2f2f8a4b78e4e57c2d7fb8856324f005459378d248f3a16d63200b} \\
+\texttt{lean/WeylMemory/AuditAxioms.lean} & \texttt{5f7209ee2c756fbf545d21bfd3a7da56560916d5f45d451d9be429b4cd65439a} \\
+\texttt{certs/zero\_float\_cert.json} & \texttt{2c24b501a4c5a0bfa477d8819d516c3e976a69d3d43651b180610c2aaf732c81} \\
+\texttt{certs/hp\_results.json} & \texttt{b1787a6395e3e0cd5145d565cf35106292f4fda0fc96135c6f3351d74779c068} \\
 \bottomrule
 \end{tabular}
 \end{table}
-
 
 \begin{thebibliography}{99}
 
@@ -823,7 +963,7 @@ Phys.\ Rev.\ A \textbf{74}, 032320 (2006), \texttt{arXiv:quant-ph/0603286}.
 \bibitem{KDC06b}
 E.~Karpov, D.~Daems, and N.~J.~Cerf,
 \emph{Entanglement may enhance the channel capacity in arbitrary dimensions},
-Open Syst.\ Inf.\ Dyn.\ \textbf{13}, 363-376 (2006), \texttt{arXiv:quant-ph/0612219}.
+Open Syst.\ Inf.\ Dyn.\ \textbf{13}, 363-372 (2006), \texttt{arXiv:quant-ph/0612219}.
 
 \bibitem{MP02}
 C.~Macchiavello and G.~M.~Palma,
@@ -845,20 +985,25 @@ N.~J.~Cerf, J.~Clavareau, C.~Macchiavello, and J.~Roland,
 \emph{Quantum entanglement enhances the capacity of bosonic channels with memory},
 Phys.\ Rev.\ A \textbf{72}, 042330 (2005).
 
+\bibitem{FH05}
+M.~Fukuda and A.~S.~Holevo,
+\emph{On Weyl-covariant channels},
+\texttt{arXiv:quant-ph/0510148} (2005).
+
 \bibitem{KM06}
 V.~Karimipour and L.~Memarzadeh,
 \emph{Transition behavior in the capacity of correlated noisy channels in arbitrary dimensions},
 Phys.\ Rev.\ A \textbf{74}, 032332 (2006), \texttt{arXiv:quant-ph/0603223}.
 
 \bibitem{KMM09}
-V.~Karimipour, Z.~Meghdadi, and L.~Memarzadeh,
-\emph{New phase transitions in optimal states for memory channels},
-Phys.\ Rev.\ A \textbf{79}, 032321 (2009), \texttt{arXiv:0901.2649}.
+V.~Karimipour, F.~Meghdadi, and L.~Memarzadeh,
+\emph{Coexistence of separable and maximally entangled optimal states in correlated quantum channels},
+Phys.\ Rev.\ A \textbf{80}, 042321 (2009).
 
 \bibitem{CGLM14}
 F.~Caruso, V.~Giovannetti, C.~Lupo, and S.~Mancini,
 \emph{Quantum channels and memory effects},
-Rev.\ Mod.\ Phys.\ \textbf{86}, 1203-1259 (2014), \texttt{arXiv:1207.5435}.
+Rev.\ Mod.\ Phys.\ \textbf{86}, 1203-1259 (2014).
 
 \bibitem{Holevo98}
 A.~S.~Holevo,
@@ -872,7 +1017,7 @@ Phys.\ Rev.\ A \textbf{56}, 131-138 (1997).
 
 \bibitem{KyFan49}
 K.~Fan,
-\emph{On a theorem of Weyl concerning eigenvalues of linear transformations. I},
+\emph{On a theorem of Weyl concerning eigenvalues of linear transformations.~I},
 Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{35}, 652-655 (1949).
 
 \bibitem{MOA11}

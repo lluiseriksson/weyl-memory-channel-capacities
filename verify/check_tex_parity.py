@@ -1,4 +1,4 @@
-"""Parse real LaTeX cells of paper/main.tex and verify full parity with certs & Lean."""
+"""Verify exact cell-by-cell parity between paper/main.tex, JSON certs, and Lean axioms."""
 
 import json
 import os
@@ -10,8 +10,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def clean_cell(s):
     s = s.strip()
-    s = s.replace("$", "").replace("+", "").strip()
-    return s
+    s = s.replace("$", "")
+    s = s.replace("+", "")
+    return s.strip()
 
 
 def parse_table_rows(tex, label):
@@ -40,7 +41,7 @@ def main():
     assert r"\author{Lluis Eriksson}" in tex, "Canonical author Lluis Eriksson missing"
     assert "Llu\u00eds" not in tex and r"\'i" not in tex, "Non-canonical accented author found"
 
-    # 2. Zero em/en dashes in prose (strip verbatim blocks so `sha256sum --check` is allowed)
+    # 2. Zero em/en dashes in prose (strip verbatim blocks)
     tex_no_verb = re.sub(r"\\begin\{verbatim\}.*?\\end\{verbatim\}", "", tex, flags=re.S)
     assert "\u2014" not in tex_no_verb, "Em-dash found in paper/main.tex"
     assert "\u2013" not in tex_no_verb, "En-dash found in paper/main.tex"
@@ -52,6 +53,9 @@ def main():
     with open(os.path.join(ROOT, "certs", "zero_float_cert.json"), "r", encoding="utf-8") as f:
         zf = json.load(f)
     assert zf["ast_audit"] == [0, 0, 0]
+    assert zf["majorization_checks"] == 484
+    assert len(zf["entropy_gap_certificates"]) == 16
+    assert len(hp["table1_counterexamples"]) == 16
 
     # 4. Verify Table 1 (tab:counterexamples) cell-by-cell against hp_results.json
     t1_rows = parse_table_rows(tex, "tab:counterexamples")
@@ -65,8 +69,8 @@ def main():
         key = tuple(row[:7])
         assert key in hp_map, f"Table 1 key {key} not found in hp_results.json"
         ref = hp_map[key]
-        assert row[7] == ref["S_prod_6"], f"S_prod mismatch for {key}: {row[7]} vs {ref['S_prod_6']}"
-        assert row[8] == ref["S_max_6"], f"S_max mismatch for {key}: {row[8]} vs {ref['S_max_6']}"
+        assert row[7] == ref["S_sep_lb_6"], f"S_sep_lb mismatch for {key}: {row[7]} vs {ref['S_sep_lb_6']}"
+        assert row[8] == ref["S_me_lb_6"], f"S_me_lb mismatch for {key}: {row[8]} vs {ref['S_me_lb_6']}"
         assert row[9] == ref["S_phig_6"], f"S_phig mismatch for {key}: {row[9]} vs {ref['S_phig_6']}"
         assert row[10] == ref["gain_6"], f"Gain mismatch for {key}: {row[10]} vs {ref['gain_6']}"
 
@@ -95,7 +99,7 @@ def main():
         )
         allowed = {"propext", "Quot.sound"}
         lines = [ln.strip() for ln in r.stdout.splitlines() if ln.strip()]
-        assert len(lines) == 26, f"Expected 26 audited Lean theorems, got {len(lines)}"
+        assert len(lines) == 30, f"Expected 30 audited Lean theorems, got {len(lines)}"
         for ln in lines:
             if "does not depend on any axioms" in ln:
                 continue
@@ -106,7 +110,7 @@ def main():
 
     print(f"TABLE1_PARITY = {len(t1_rows)}/16 EXACT")
     print(f"TABLE2_PARITY = {len(t2_rows)}/7 EXACT")
-    print("LEAN_AXIOMS_AUDIT = 26/26 <= {propext, Quot.sound}")
+    print("LEAN_AXIOMS_AUDIT = 30/30 <= {propext, Quot.sound}")
     print("TEX_PARITY_ALL_PASS")
 
 

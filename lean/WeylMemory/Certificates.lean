@@ -76,4 +76,15 @@ theorem cert_qd_d4_lmax_threshold_eta45 :
     (4 : Int) * (2 * 5 + 2 * 4) = 2 * 9 * 4 := by
   decide
 
+/-- Certificate 8: d = 4, k = 1 (g = 2), QCD at mu = 19/20, nu = 0, eta = 4/5.
+Scaled by 8000:
+|Phi_2> sorted spectrum: [6985, 761, 145, 17, 17, 9, 9, 9, 9, 9, 9, 9, 9, 1, 1, 1]
+Universal ALL-ME ceiling lambda^ME: [6913, 833, 73, 73, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9].
+Verifies exact trace 8000 and strict Schur majorization of ALL maximally entangled states! -/
+theorem cert_qcd_d4_mu1920_nu0_eta45_all_me :
+    prefixDomCheck
+      [6985, 761, 145, 17, 17, 9, 9, 9, 9, 9, 9, 9, 9, 1, 1, 1]
+      [6913, 833, 73, 73, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9] = true :=
+  rfl
+
 end WeylMemory

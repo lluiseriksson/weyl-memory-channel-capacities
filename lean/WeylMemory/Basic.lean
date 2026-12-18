@@ -209,4 +209,105 @@ theorem qd_min_entropy_threshold_iff (g D E m e : Int)
     have hpos : 0 < m * (g * E + 2 * e) - 2 * D * e := by omega
     exact Int.mul_pos hgp hpos
 
+/-- Exact algebraic core of Theorem 2's global separable optimality for QD channels
+with invertible k: writing b = om*a^2, c = om*eta*a, u = om*eta^2 + mu*eta
+(cleared denominators om, mu, eta, a, s >= 0), the discriminant
+(b + s)*(b + 2*c + u + s) - (b + c + s)^2 equals mu*om*eta*a^2 + u*s >= 0,
+ensuring ln((m_0+s)(m_2+s)/(m_1+s)^2) >= 0 on [0, t]. -/
+theorem qd_product_discriminant_nonneg (om mu eta a s : Int)
+    (hom : 0 ≤ om) (hmu : 0 ≤ mu) (heta : 0 ≤ eta) (hs : 0 ≤ s) :
+    let b := om * (a * a)
+    let c := om * (eta * a)
+    let u := om * (eta * eta) + mu * eta
+    (b + c + s) * (b + c + s) ≤ (b + s) * (b + 2 * c + u + s) := by
+  intro b c u
+  have ha2 : 0 ≤ a * a := int_sq_nonneg a
+  have heta2 : 0 ≤ eta * eta := int_sq_nonneg eta
+  have hu : 0 ≤ u := Int.add_nonneg (Int.mul_nonneg hom heta2) (Int.mul_nonneg hmu heta)
+  have hus : 0 ≤ u * s := Int.mul_nonneg hu hs
+  have hsq_xy : ∀ x y : Int, (x * x) * (y * y) = (x * y) * (x * y) := by
+    intro x y
+    calc
+      (x * x) * (y * y) = x * (x * (y * y)) := Int.mul_assoc x x (y * y)
+      _ = x * ((x * y) * y) := by rw [Int.mul_assoc x y y]
+      _ = x * (y * (x * y)) := by rw [Int.mul_comm (x * y) y]
+      _ = (x * y) * (x * y) := (Int.mul_assoc x y (x * y)).symm
+  have hdiff_bc : u * b - c * c = mu * om * eta * (a * a) := by
+    show (om * (eta * eta) + mu * eta) * (om * (a * a)) - (om * (eta * a)) * (om * (eta * a)) =
+      mu * om * eta * (a * a)
+    rw [Int.add_mul]
+    have h1 : om * (eta * eta) * (om * (a * a)) = (om * (eta * a)) * (om * (eta * a)) := by
+      calc
+        om * (eta * eta) * (om * (a * a))
+            = om * ((eta * eta) * (om * (a * a))) := Int.mul_assoc om (eta * eta) (om * (a * a))
+        _ = om * (om * ((eta * eta) * (a * a))) := by
+              rw [Int.mul_left_comm (eta * eta) om (a * a)]
+        _ = (om * om) * ((eta * eta) * (a * a)) := (Int.mul_assoc om om _).symm
+        _ = (om * om) * ((eta * a) * (eta * a)) := by rw [hsq_xy eta a]
+        _ = (om * (eta * a)) * (om * (eta * a)) := hsq_xy om (eta * a)
+    have h2 : mu * eta * (om * (a * a)) = mu * om * eta * (a * a) := by
+      calc
+        mu * eta * (om * (a * a))
+            = mu * (eta * (om * (a * a))) := Int.mul_assoc mu eta (om * (a * a))
+        _ = mu * (om * (eta * (a * a))) := by rw [Int.mul_left_comm eta om (a * a)]
+        _ = (mu * om) * (eta * (a * a)) := (Int.mul_assoc mu om (eta * (a * a))).symm
+        _ = (mu * om * eta) * (a * a) := (Int.mul_assoc (mu * om) eta (a * a)).symm
+    omega
+  have hterm : 0 ≤ mu * om * eta * (a * a) :=
+    Int.mul_nonneg (Int.mul_nonneg (Int.mul_nonneg hmu hom) heta) ha2
+  have hquad : (b + s) * (b + 2 * c + u + s) - (b + c + s) * (b + c + s) = u * b - c * c + u * s := by
+    have lhs_exp : (b + s) * (b + 2 * c + u + s) =
+        b * b + 2 * (b * c) + b * u + 2 * (b * s) + 2 * (s * c) + s * u + s * s := by
+      repeat first | rw [Int.add_mul] | rw [Int.mul_add]
+      have hc1 : b * (2 * c) = 2 * (b * c) := Int.mul_left_comm b 2 c
+      have hc2 : s * (2 * c) = 2 * (s * c) := Int.mul_left_comm s 2 c
+      have hc3 : s * b = b * s := Int.mul_comm s b
+      omega
+    have rhs_exp : (b + c + s) * (b + c + s) =
+        b * b + 2 * (b * c) + c * c + 2 * (b * s) + 2 * (s * c) + s * s := by
+      rw [Int.add_mul, Int.add_mul, Int.mul_add, Int.mul_add, Int.mul_add, Int.mul_add, Int.mul_add, Int.mul_add]
+      have hc1 : c * b = b * c := Int.mul_comm c b
+      have hc2 : s * b = b * s := Int.mul_comm s b
+      have hc3 : c * s = s * c := Int.mul_comm c s
+      omega
+    have hbu : b * u = u * b := Int.mul_comm b u
+    have hsu : s * u = u * s := Int.mul_comm s u
+    omega
+  omega
+
+/-- Exact algebraic core of Theorem 4's full-space 8-eigenspace orthogonal purity bound:
+on the 6 nonzero joint eigenspaces of (A, B, C) with weights p111, p110 (inside ran(T_k))
+and p101, p011, p010, p001 (inside ran(T_k)^perp), if g110_2 <= 1 and
+g101_2, g011_2, g010_2, g001_2 <= alpha2, then the full-space output purity is bounded by
+(p111 + p110) + alpha2 * (p101 + p011 + p010 + p001). -/
+theorem qcd_fullspace_8eig_purity_core
+    (p111 p110 p101 p011 p010 p001 g110_2 g101_2 g011_2 g010_2 g001_2 alpha2 : Int)
+    (hp110 : 0 ≤ p110) (hp101 : 0 ≤ p101) (hp011 : 0 ≤ p011) (hp010 : 0 ≤ p010) (hp001 : 0 ≤ p001)
+    (h110 : g110_2 ≤ 1)
+    (h101 : g101_2 ≤ alpha2) (h011 : g011_2 ≤ alpha2) (h010 : g010_2 ≤ alpha2) (h001 : g001_2 ≤ alpha2) :
+    p111 + g110_2 * p110 + g101_2 * p101 + g011_2 * p011 + g010_2 * p010 + g001_2 * p001 ≤
+    (p111 + p110) + alpha2 * (p101 + p011 + p010 + p001) := by
+  have m0 : g110_2 * p110 ≤ 1 * p110 := Int.mul_le_mul_of_nonneg_right h110 hp110
+  have m1 : g101_2 * p101 ≤ alpha2 * p101 := Int.mul_le_mul_of_nonneg_right h101 hp101
+  have m2 : g011_2 * p011 ≤ alpha2 * p011 := Int.mul_le_mul_of_nonneg_right h011 hp011
+  have m3 : g010_2 * p010 ≤ alpha2 * p010 := Int.mul_le_mul_of_nonneg_right h010 hp010
+  have m4 : g001_2 * p001 ≤ alpha2 * p001 := Int.mul_le_mul_of_nonneg_right h001 hp001
+  have h1p : 1 * p110 = p110 := Int.one_mul p110
+  have hdist : alpha2 * (p101 + p011 + p010 + p001) =
+      alpha2 * p101 + alpha2 * p011 + alpha2 * p010 + alpha2 * p001 := by
+    rw [Int.mul_add, Int.mul_add, Int.mul_add]
+  rw [hdist]
+  omega
+
+/-- Exact phase-cancellation and r-periodicity divisibility for the reflection
+maximally entangled state |Psi_k> = d^{-1/2} sum_b |-k*b, b>:
+for every integer b and n, n * ((-k * b) + k * b) = 0 (Z_k invariance), and for
+g | (k + 1) and g * r = d, d divides (k + 1) * (m * r) (r-periodicity under X^m x X^m). -/
+theorem reflection_state_shift_period (d k g r m : Nat) (b n : Int)
+    (hdiv : g ∣ k + 1) (hprod : g * r = d) :
+    n * (-(Int.ofNat k * b) + Int.ofNat k * b) = 0 ∧ d ∣ (k + 1) * (m * r) := by
+  refine ⟨?_, symplectic_radical_divisibility d k g r m hdiv hprod⟩
+  have h0 : -(Int.ofNat k * b) + Int.ofNat k * b = 0 := Int.add_left_neg (Int.ofNat k * b)
+  rw [h0, Int.mul_zero]
+
 end WeylMemory
