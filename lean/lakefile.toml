@@ -1,0 +1,8 @@
+name = "WeylMemory"
+defaultTargets = ["WeylMemory"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "WeylMemory"

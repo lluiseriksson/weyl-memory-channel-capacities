@@ -1,0 +1,63 @@
+name: Verify 5-Layer Proofs and Certificates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy scipy mpmath matplotlib pytest
+
+      - name: Layer 1 - Zero-float exact-Q verification (AST 0,0,0)
+        run: python verify/verify_zero_float.py
+
+      - name: Layer 2 - 50-digit mpmath high-precision verification
+        run: python verify/hp_check.py
+
+      - name: Layer 3 - Adversarial pytest suite (-W error)
+        run: pytest -v -W error
+
+      - name: Install Lean 4.36.0 via elan
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Layer 4 - Pure-Init Lean 4.36.0 build and axiom audit
+        run: |
+          cd lean
+          lake build
+          lake env lean WeylMemory/AuditAxioms.lean > /tmp/axioms.txt
+          cat /tmp/axioms.txt
+          python - << 'PY'
+          import re
+          lines = [l.strip() for l in open("/tmp/axioms.txt") if l.strip()]
+          assert len(lines) == 26, f"Expected 26 theorems, got {len(lines)}"
+          allowed = {"propext", "Quot.sound"}
+          for l in lines:
+              if "does not depend on any axioms" in l:
+                  continue
+              m = re.search(r"depends on axioms: \[(.*?)\]", l)
+              assert m is not None, f"Unexpected line: {l}"
+              ax = {x.strip() for x in m.group(1).split(",") if x.strip()}
+              assert ax <= allowed, f"Disallowed axiom in {l}: {ax - allowed}"
+          print("CI_LEAN_AXIOMS_PASS")
+          PY
+
+      - name: Layer 5 - TeX table parity and SHA256SUMS integrity check
+        run: |
+          python verify/check_tex_parity.py
+          sha256sum --check SHA256SUMS
